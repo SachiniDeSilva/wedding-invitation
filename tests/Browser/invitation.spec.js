@@ -39,7 +39,7 @@ for (const width of [375, 390, 430, 1440]) {
         await expect(
             page.getByRole("link", { name: /View location on map/ }),
         ).toHaveAttribute("href", /google\.com\/maps/);
-        await page.getByRole("button", { name: "RSVP", exact: true }).click();
+        await page.getByRole("button", { name: "With love", exact: true }).click();
         await settled(page);
         await expect(
             page.getByRole("heading", {

@@ -114,6 +114,44 @@ class InvitationTest extends TestCase
         $this->get(route('invitation.show', $invitee->fresh()->token))->assertOk();
     }
 
+    public function test_invitation_shows_reserved_seats_and_guest_can_rsvp(): void
+    {
+        $invitee = $this->invite();
+        $invitee->seats = 3;
+        $invitee->save();
+        $this->get(route('invitation.show', $invitee->token))
+            ->assertInertia(fn (Assert $page) => $page->where('guest.seats', 3)->where('guest.attending', null)->where('rsvp_url', route('invitation.rsvp', $invitee->token)));
+
+        $this->post(route('invitation.rsvp', $invitee->token), ['attending' => true, 'message' => 'Congratulations!', 'seats' => 10])->assertRedirect()->assertSessionHas('success');
+        $invitee->refresh();
+        $this->assertTrue($invitee->attending);
+        $this->assertSame('Congratulations!', $invitee->rsvp_message);
+        $this->assertSame(3, $invitee->seats);
+        $this->assertNotNull($invitee->responded_at);
+
+        $this->post(route('invitation.rsvp', $invitee->token), ['attending' => false])->assertRedirect();
+        $this->assertFalse($invitee->fresh()->attending);
+    }
+
+    public function test_rsvp_rejects_invalid_or_inactive_invitations(): void
+    {
+        $invitee = $this->invite();
+        $this->post(route('invitation.rsvp', $invitee->token), ['message' => 'Hi'])->assertSessionHasErrors('attending');
+        $this->post(route('invitation.rsvp', str_repeat('a', 48)), ['attending' => true])->assertNotFound();
+        $invitee->is_active = false;
+        $invitee->save();
+        $this->post(route('invitation.rsvp', $invitee->token), ['attending' => true])->assertNotFound();
+        $this->assertNull($invitee->fresh()->attending);
+    }
+
+    public function test_admin_sets_seat_count(): void
+    {
+        $invitee = $this->invite();
+        $this->actingAs($this->admin())->put(route('admin.invitees.update', $invitee), ['name' => 'Guest', 'seats' => 4])->assertRedirect();
+        $this->assertSame(4, $invitee->fresh()->seats);
+        $this->put(route('admin.invitees.update', $invitee), ['name' => 'Guest', 'seats' => 0])->assertSessionHasErrors('seats');
+    }
+
     public function test_admin_login_logout_and_non_admin_rejection(): void
     {
         $admin = $this->admin();

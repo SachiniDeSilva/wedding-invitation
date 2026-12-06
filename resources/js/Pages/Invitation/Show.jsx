@@ -6,6 +6,7 @@ import InvitationCover from "../../Components/Invitation/InvitationCover";
 import InvitationMessage from "../../Components/Invitation/InvitationMessage";
 import WeddingCelebration from "../../Components/Invitation/WeddingCelebration";
 import WeddingTimeline from "../../Components/Invitation/WeddingTimeline";
+import ReserveSeat from "../../Components/Invitation/ReserveSeat";
 import InvitationFooter from "../../Components/Invitation/InvitationFooter";
 import ScrollScene from "../../Components/Invitation/ScrollScene";
 import WeddingAtmosphere from "../../Components/Invitation/WeddingAtmosphere";
@@ -16,10 +17,16 @@ const chapters = [
     ["ceremony", "Ceremony"],
     ["reception", "Reception"],
     ["timeline", "Timeline"],
-    ["with-love", "RSVP"],
+    ["reserve", "Reserve"],
+    ["with-love", "With love"],
 ];
 
-export default function Show({ wedding, guest, preview = false }) {
+export default function Show({
+    wedding,
+    guest,
+    rsvp_url: rsvpUrl = null,
+    preview = false,
+}) {
     const [journey, setJourney] = useState({ index: 0, direction: 1 });
     const [moving, setMoving] = useState(false);
     const current = useRef(0);
@@ -180,6 +187,7 @@ export default function Show({ wedding, guest, preview = false }) {
             highlight={{ icon: GlassWater, text: wedding.reception.note }}
         />,
         <WeddingTimeline timeline={wedding.timeline} />,
+        <ReserveSeat guest={guest} rsvpUrl={rsvpUrl} />,
         <InvitationFooter wedding={wedding} />,
     ];
     return (

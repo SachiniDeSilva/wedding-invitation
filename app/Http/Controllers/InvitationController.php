@@ -19,6 +19,6 @@ class InvitationController extends Controller
             $service->trackVisit($invitee, $request);
         }
 
-        return Inertia::render('Invitation/Show', ['guest' => ['name' => $invitee->name], 'wedding' => config('wedding')]);
+        return Inertia::render('Invitation/Show', ['guest' => ['name' => $invitee->name, 'seats' => $invitee->seats, 'attending' => $invitee->attending, 'message' => $invitee->rsvp_message], 'rsvp_url' => route('invitation.rsvp', $invitee->token), 'wedding' => config('wedding')]);
     }
 }

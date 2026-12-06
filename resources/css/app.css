@@ -942,6 +942,10 @@ h2 {
     padding: 25px 0;
     margin: 35px 0;
 }
+.detail-meta .detail-meta-wide {
+    grid-column: 1 / -1;
+    white-space: pre-line;
+}
 .detail-meta dt {
     font-size: 10px;
     color: #756e64;
@@ -2615,5 +2619,143 @@ h2 {
     }
     .timeline-title {
         font-size: 17px;
+    }
+}
+.depth-journey .reserve-seat {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.reserve-card {
+    width: 100%;
+    max-width: 520px;
+    margin: 30px auto 0;
+    padding: 28px 30px;
+    border: 1px solid #d4bd8355;
+    background: #13221999;
+    text-align: left;
+}
+.reserve-details {
+    display: flex;
+    flex-direction: column;
+}
+.reserve-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 16px;
+}
+.reserve-field label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: #d4bd83;
+}
+.reserve-field label small {
+    margin-left: 6px;
+    text-transform: none;
+    letter-spacing: 0;
+    color: #a89f8c;
+}
+.reserve-field input,
+.reserve-field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d4bd8344;
+    background: #0d1812aa;
+    color: #f5e4b9;
+    font:
+        19px "Cormorant Garamond",
+        serif;
+}
+.reserve-field input[readonly] {
+    background: #0d181266;
+    cursor: default;
+    outline: none;
+}
+.reserve-field textarea {
+    resize: none;
+    font-size: 17px;
+}
+.reserve-field textarea::placeholder {
+    color: #a89f8c;
+    font-style: italic;
+}
+.reserve-field textarea:focus-visible {
+    outline: 1px solid #d4bd83;
+    outline-offset: 2px;
+}
+.reserve-note {
+    margin: -2px 0 18px;
+    font:
+        italic 16px "Cormorant Garamond",
+        serif;
+    color: #d5cbb7;
+}
+.reserve-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.reserve-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid #d4bd83;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    transition:
+        background 0.3s,
+        color 0.3s;
+}
+.reserve-button.accept {
+    background: #d4bd83;
+    color: #1f3326;
+}
+.reserve-button.accept:hover:not(:disabled) {
+    background: #e6d3a3;
+}
+.reserve-button.decline {
+    background: transparent;
+    color: #e6d3a3;
+    border-color: #d4bd8366;
+}
+.reserve-button.decline:hover:not(:disabled) {
+    background: #d4bd8318;
+}
+.reserve-button[aria-pressed="true"] {
+    box-shadow: 0 0 0 2px #13221999, 0 0 0 3px #f5e4b9;
+}
+.reserve-button:disabled {
+    cursor: not-allowed;
+}
+.reserve-status {
+    min-height: 18px;
+    margin: 14px 0 0;
+    text-align: center;
+    font:
+        italic 16px "Cormorant Garamond",
+        serif;
+    color: #f5e4b9;
+}
+@media (max-width: 700px) {
+    .reserve-card {
+        margin-top: 20px;
+        padding: 20px 18px;
+    }
+    .reserve-actions {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-height: 700px) {
+    .reserve-card {
+        margin-top: 14px;
+        padding: 16px 20px;
+    }
+    .reserve-field {
+        margin-bottom: 10px;
     }
 }

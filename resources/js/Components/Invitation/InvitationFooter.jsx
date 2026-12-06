@@ -30,10 +30,6 @@ export default function InvitationFooter({ wedding }) {
                         ))}
                     </div>
                 </div>
-                <span className="footer-monogram">{wedding.initials}</span>
-                <p className="eyebrow">
-                    {wedding.day} · {wedding.month} · {wedding.year}
-                </p>
             </Reveal>
         </footer>
     );

@@ -51,6 +51,28 @@ export default function Show({ invitee }) {
                         <dd>{invitee.phone || "Not provided"}</dd>
                     </div>
                     <div>
+                        <dt>Seats reserved</dt>
+                        <dd>{invitee.seats}</dd>
+                    </div>
+                    <div>
+                        <dt>RSVP</dt>
+                        <dd>
+                            {invitee.attending === null
+                                ? "Awaiting reply"
+                                : invitee.attending
+                                  ? "Joining"
+                                  : "Not attending"}
+                            {invitee.responded_at &&
+                                ` · ${new Date(invitee.responded_at).toLocaleString()}`}
+                        </dd>
+                    </div>
+                    {invitee.rsvp_message && (
+                        <div className="detail-meta-wide">
+                            <dt>Their lovely words</dt>
+                            <dd>{invitee.rsvp_message}</dd>
+                        </div>
+                    )}
+                    <div>
                         <dt>Visits</dt>
                         <dd>{invitee.visit_count}</dd>
                     </div>

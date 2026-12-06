@@ -7,6 +7,7 @@ export default function Form({ invitee }) {
         name: invitee?.name ?? "",
         email: invitee?.email ?? "",
         phone: invitee?.phone ?? "",
+        seats: invitee?.seats ?? 1,
     });
     function submit(e) {
         e.preventDefault();
@@ -51,11 +52,12 @@ export default function Form({ invitee }) {
                         ],
                         ["email", "Email", "email", "Optional"],
                         ["phone", "Phone", "tel", "Optional"],
+                        ["seats", "Number of seats", "number", "1"],
                     ].map(([key, label, type, placeholder]) => (
                         <div className="field" key={key}>
                             <label htmlFor={key}>
                                 {label}{" "}
-                                {key === "name" ? (
+                                {["name", "seats"].includes(key) ? (
                                     <span aria-hidden="true">*</span>
                                 ) : (
                                     <small>optional</small>
@@ -69,8 +71,16 @@ export default function Form({ invitee }) {
                                     form.setData(key, e.target.value)
                                 }
                                 placeholder={placeholder}
-                                required={key === "name"}
-                                maxLength={key === "phone" ? 40 : 255}
+                                required={["name", "seats"].includes(key)}
+                                min={key === "seats" ? 1 : undefined}
+                                max={key === "seats" ? 20 : undefined}
+                                maxLength={
+                                    key === "seats"
+                                        ? undefined
+                                        : key === "phone"
+                                          ? 40
+                                          : 255
+                                }
                                 aria-invalid={!!form.errors[key]}
                                 aria-describedby={
                                     form.errors[key]
