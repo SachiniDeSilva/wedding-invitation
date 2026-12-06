@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
+import Monogram from "./Monogram";
 import FloralDecoration from "./FloralDecoration";
 import WeddingCountdown from "./WeddingCountdown";
 
@@ -22,7 +23,7 @@ export default function InvitationCover({ wedding, preview }) {
             </div>
             <motion.div className="cover-paper">
                 <div className="cover-top">
-                    <span className="monogram">{wedding.initials}</span>
+                    <Monogram label={wedding.initials} />
                     <span className="eyebrow">The wedding invitation</span>
                     {preview && <span className="sample-label">Sample</span>}
                 </div>

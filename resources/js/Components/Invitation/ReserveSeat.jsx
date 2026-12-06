@@ -1,15 +1,35 @@
 import { useForm, usePage } from "@inertiajs/react";
 import { Heart, HeartCrack } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import Reveal from "./Reveal";
 
 export default function ReserveSeat({ guest, rsvpUrl }) {
     const { flash } = usePage().props;
     const form = useForm({ attending: null, message: guest.message ?? "" });
     const answered = guest.attending !== null && guest.attending !== undefined;
+    const [thanking, setThanking] = useState(false);
+    const thankYou = useRef(null);
+
+    useEffect(() => {
+        const dialog = thankYou.current;
+        if (thanking && dialog && !dialog.open) {
+            dialog.showModal();
+        }
+    }, [thanking]);
 
     function respond(attending) {
+        if (attending) {
+            setThanking(true);
+        }
+        if (!rsvpUrl) {
+            return;
+        }
         form.transform((data) => ({ ...data, attending }));
-        form.post(rsvpUrl, { preserveScroll: true, preserveState: true });
+        form.post(rsvpUrl, {
+            preserveScroll: true,
+            preserveState: true,
+            onError: () => thankYou.current?.close(),
+        });
     }
 
     return (
@@ -73,7 +93,7 @@ export default function ReserveSeat({ guest, rsvpUrl }) {
                             type="button"
                             className="reserve-button accept"
                             onClick={() => respond(true)}
-                            disabled={!rsvpUrl || form.processing}
+                            disabled={form.processing}
                             aria-pressed={guest.attending === true}
                         >
                             <Heart size={16} aria-hidden="true" />
@@ -103,6 +123,28 @@ export default function ReserveSeat({ guest, rsvpUrl }) {
                     </p>
                 </form>
             </Reveal>
+            <dialog
+                ref={thankYou}
+                className="thank-you-dialog"
+                aria-labelledby="thank-you-title"
+                onClose={() => setThanking(false)}
+                onClick={(event) => {
+                    if (event.target === event.currentTarget) {
+                        event.currentTarget.close();
+                    }
+                }}
+            >
+                <div className="thank-you-content">
+                    <Heart size={26} aria-hidden="true" />
+                    <h3 id="thank-you-title">Thank you</h3>
+                    <p>for confirming your presence on our special day</p>
+                    <form method="dialog">
+                        <button className="reserve-button accept" autoFocus>
+                            With love
+                        </button>
+                    </form>
+                </div>
+            </dialog>
         </section>
     );
 }

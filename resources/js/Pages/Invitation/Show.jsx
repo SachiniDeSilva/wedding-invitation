@@ -2,6 +2,7 @@ import { Head } from "@inertiajs/react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Church, GlassWater } from "lucide-react";
+import Monogram from "../../Components/Invitation/Monogram";
 import InvitationCover from "../../Components/Invitation/InvitationCover";
 import InvitationMessage from "../../Components/Invitation/InvitationMessage";
 import WeddingCelebration from "../../Components/Invitation/WeddingCelebration";
@@ -206,7 +207,7 @@ export default function Show({
             <div className="depth-vignette" aria-hidden="true" />
             <WeddingAtmosphere chapter={journey.index} />
             <header className="depth-header">
-                <span className="monogram">{wedding.initials}</span>
+                <Monogram label={wedding.initials} />
                 <span className="eyebrow">A journey into forever</span>
             </header>
             <div className="depth-camera">

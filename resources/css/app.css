@@ -140,6 +140,12 @@ h2 {
         italic 25px "Cormorant Garamond",
         serif;
 }
+.monogram-mark {
+    display: block;
+    width: auto;
+    height: 50px;
+    flex-shrink: 0;
+}
 .sample-label {
     position: absolute;
     right: 35px;
@@ -2126,6 +2132,9 @@ h2 {
     .depth-header .eyebrow {
         font-size: 6px;
     }
+    .monogram-mark {
+        height: 40px;
+    }
     .depth-camera {
         inset: 65px 22px 120px;
     }
@@ -2757,5 +2766,67 @@ h2 {
     }
     .reserve-field {
         margin-bottom: 10px;
+    }
+}
+.thank-you-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+    width: min(420px, calc(100vw - 40px));
+    padding: 0;
+    border: 1px solid #d4bd83;
+    background: #1f3326;
+    color: #f5e4b9;
+    text-align: center;
+    box-shadow: 0 25px 70px #00000080;
+}
+.thank-you-dialog[open] {
+    animation: thank-you-in 0.5s ease-out;
+}
+.thank-you-dialog::backdrop {
+    background: #0b140ecc;
+    backdrop-filter: blur(3px);
+}
+.thank-you-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin: 8px;
+    padding: 34px 26px 26px;
+    border: 1px solid #d4bd8344;
+}
+.thank-you-content > svg {
+    color: #d4bd83;
+}
+.thank-you-content h3 {
+    margin: 0;
+    font:
+        300 30px "Cormorant Garamond",
+        serif;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: #f5e4b9;
+}
+.thank-you-content p {
+    margin: 0 0 8px;
+    font:
+        italic 19px "Cormorant Garamond",
+        serif;
+    color: #d5cbb7;
+}
+.thank-you-content .reserve-button {
+    min-width: 150px;
+}
+@keyframes thank-you-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .thank-you-dialog[open] {
+        animation: none;
     }
 }
