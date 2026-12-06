@@ -1,5 +1,10 @@
 import { test, expect } from "@playwright/test";
 
+async function openCurtain(page) {
+    await page.getByRole("button", { name: "Open invitation" }).click();
+    await expect(page.locator(".curtain-intro")).toHaveCount(0);
+}
+
 async function settled(page) {
     await expect(page.locator(".depth-journey")).toHaveAttribute(
         "data-moving",
@@ -15,6 +20,10 @@ for (const width of [375, 390, 430, 1440]) {
         const errors = [];
         page.on("pageerror", (error) => errors.push(error.message));
         await page.goto("/");
+        await expect(page.getByRole("status")).toContainText(
+            "Preparing your invitation",
+        );
+        await openCurtain(page);
         await expect(page.getByRole("heading", { level: 1 })).toContainText(
             "Dishala",
         );
@@ -64,6 +73,7 @@ test("wheel travels inward and reverses without moving the document", async ({
     page,
 }) => {
     await page.goto("/");
+    await openCurtain(page);
     await expect(
         page.getByRole("region", { name: "Your invitation" }),
     ).toBeVisible();
@@ -92,6 +102,7 @@ test("keyboard and touch navigate scenes and respect journey boundaries", async 
 }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
+    await openCurtain(page);
     await page.getByRole("heading", { level: 1 }).waitFor();
     await page.keyboard.press("ArrowRight");
     await settled(page);
@@ -130,6 +141,7 @@ test("reduced motion retains navigation and missing invitations still return 404
 }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
+    await openCurtain(page);
     await page.getByRole("button", { name: "Timeline", exact: true }).click();
     await settled(page);
     await expect(
