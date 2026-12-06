@@ -9,33 +9,38 @@ export default function InvitationMessage({ wedding, guest, sectionRef }) {
             id="invitation-message"
         >
             <Reveal>
-                <div className="inviting-families">
-                    <p className="eyebrow">
-                        {wedding.bride_parents[0]} &<br />
-                        {wedding.bride_parents[1]}
-                    </p>
-                    <p className="family-together">Together with</p>
-                    <p className="eyebrow">
-                        {wedding.groom_parents[0]} &<br />
-                        {wedding.groom_parents[1]}
-                    </p>
+                <p className="eyebrow invitation-title">The invitation</p>
+                <div className="couple-introduction">
+                    <div className="couple-person">
+                        <p className="eyebrow">The bride</p>
+                        <p className="couple-person-name">
+                            {wedding.bride_full_name}
+                        </p>
+                        <p className="couple-person-parents">
+                            daughter of {wedding.bride_parents_title}
+                        </p>
+                    </div>
+                    <span className="ampersand" aria-hidden="true">
+                        &
+                    </span>
+                    <div className="couple-person">
+                        <p className="eyebrow">The groom</p>
+                        <p className="couple-person-name">
+                            {wedding.groom_full_name}
+                        </p>
+                        <p className="couple-person-parents">
+                            son of {wedding.groom_parents_title}
+                        </p>
+                    </div>
                 </div>
-                <p className="signature">joyfully invite</p>
             </Reveal>
             <AnimatedDivider />
             <Reveal delay={0.1}>
-                <p className="invited-guest">{guest.name}</p>
                 <p className="body-copy">
-                    to celebrate the marriage of their loving children
+                    We joyfully request the honour of the presence of
                 </p>
-                <h2 className="formal-couple">
-                    {wedding.bride_full_name}
-                    <span className="ampersand">&</span>
-                    {wedding.groom_full_name}
-                </h2>
-                <p className="signature">
-                    as they begin their beautiful journey together
-                </p>
+                <p className="invited-guest">{guest.name}</p>
+                <p className="signature">as we celebrate our wedding</p>
             </Reveal>
         </section>
     );

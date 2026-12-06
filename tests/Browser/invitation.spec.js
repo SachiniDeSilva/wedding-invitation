@@ -19,11 +19,14 @@ for (const width of [375, 390, 430, 1440]) {
             "Dishala",
         );
         await expect(
-            page
-                .getByRole("region", { name: "Your invitation" })
-                .getByText("Our dearest friends & family", { exact: true }),
+            page.getByRole("region", { name: "Your invitation" }),
         ).toBeVisible();
-        await page.getByRole("button", { name: "Open invitation" }).click();
+        await expect(
+            page.getByRole("timer", { name: "Countdown to the wedding" }),
+        ).toContainText(/\d+\s*days/i);
+        await page
+            .getByRole("button", { name: "Next scene", exact: true })
+            .click();
         await settled(page);
         await expect(page.locator("#invitation-message")).toBeFocused();
         await page
@@ -33,6 +36,9 @@ for (const width of [375, 390, 430, 1440]) {
         await expect(
             page.getByRole("heading", { name: "The ceremony" }),
         ).toBeInViewport();
+        await expect(
+            page.getByRole("link", { name: /View location on map/ }),
+        ).toHaveAttribute("href", /google\.com\/maps/);
         await page.getByRole("button", { name: "RSVP", exact: true }).click();
         await settled(page);
         await expect(
@@ -59,7 +65,7 @@ test("wheel travels inward and reverses without moving the document", async ({
 }) => {
     await page.goto("/");
     await expect(
-        page.getByRole("button", { name: "Open invitation" }),
+        page.getByRole("region", { name: "Your invitation" }),
     ).toBeVisible();
     await page.mouse.move(10, 350);
     await page.mouse.wheel(0, 160);
@@ -76,7 +82,7 @@ test("wheel travels inward and reverses without moving the document", async ({
     await page.mouse.wheel(0, -160);
     await settled(page);
     await expect(
-        page.getByRole("button", { name: "Open invitation" }),
+        page.getByRole("region", { name: "Your invitation" }),
     ).toBeVisible();
     expect(await page.evaluate(() => scrollY)).toBe(0);
 });
@@ -105,7 +111,7 @@ test("keyboard and touch navigate scenes and respect journey boundaries", async 
     });
     await settled(page);
     await expect(
-        page.getByRole("heading", { name: "It was always going to be you." }),
+        page.getByRole("heading", { name: "The wedding celebration" }),
     ).toBeInViewport();
     await page.keyboard.press("End");
     await settled(page);
@@ -124,9 +130,12 @@ test("reduced motion retains navigation and missing invitations still return 404
 }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
-    await page.getByRole("button", { name: "The date", exact: true }).click();
+    await page.getByRole("button", { name: "Timeline", exact: true }).click();
     await settled(page);
-    await expect(page.locator(".wedding-date")).toBeInViewport();
+    await expect(
+        page.getByRole("heading", { name: "Wedding timeline" }),
+    ).toBeInViewport();
+    await expect(page.locator(".timeline-item")).toHaveCount(6);
     await expect(page.locator(".depth-camera")).toHaveCSS(
         "perspective",
         "none",

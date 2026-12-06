@@ -1,15 +1,9 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import FloralDecoration from "./FloralDecoration";
-import GuestGreeting from "./GuestGreeting";
+import WeddingCountdown from "./WeddingCountdown";
 
-export default function InvitationCover({
-    wedding,
-    guest,
-    onOpen,
-    opened,
-    preview,
-}) {
+export default function InvitationCover({ wedding, preview }) {
     const reduced = useReducedMotion();
     return (
         <section className="invitation-cover" aria-label="Your invitation">
@@ -52,25 +46,20 @@ export default function InvitationCover({
                             <span className="ampersand">&</span>
                             {wedding.groom}
                         </motion.h1>
-                        <p className="cover-subtitle">
+                        {/* <p className="cover-subtitle">
                             joyfully invite you to their wedding
-                        </p>
+                        </p> */}
                         <div className="cover-date">
-                            <span>{wedding.day}</span>
-                            <i /> <span>{wedding.month}</span>
+                            <span>{wedding.weekday}</span>
                             <i />
-                            <span>{wedding.year}</span>
+                            <span>
+                                {wedding.day} {wedding.month} {wedding.year}
+                            </span>
                         </div>
-                        <GuestGreeting name={guest.name} />
-                        <button className="open-button" onClick={onOpen}>
-                            {opened
-                                ? "Explore the invitation"
-                                : "Open invitation"}
-                            <ArrowUpRight size={17} />
-                        </button>
-                        <p className="cover-footnote">
+                        <WeddingCountdown startsAt={wedding.starts_at} />
+                        {/* <p className="cover-footnote">
                             A day made more beautiful with you in it.
-                        </p>
+                        </p> */}
                     </div>
                 </div>
                 <div className="cover-bottom">

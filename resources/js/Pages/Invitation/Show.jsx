@@ -1,12 +1,11 @@
 import { Head } from "@inertiajs/react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Church, GlassWater } from "lucide-react";
 import InvitationCover from "../../Components/Invitation/InvitationCover";
 import InvitationMessage from "../../Components/Invitation/InvitationMessage";
-import CoupleStory from "../../Components/Invitation/CoupleStory";
-import WeddingDate from "../../Components/Invitation/WeddingDate";
-import EventSection from "../../Components/Invitation/EventSection";
+import WeddingCelebration from "../../Components/Invitation/WeddingCelebration";
+import WeddingTimeline from "../../Components/Invitation/WeddingTimeline";
 import InvitationFooter from "../../Components/Invitation/InvitationFooter";
 import ScrollScene from "../../Components/Invitation/ScrollScene";
 import WeddingAtmosphere from "../../Components/Invitation/WeddingAtmosphere";
@@ -14,10 +13,9 @@ import WeddingAtmosphere from "../../Components/Invitation/WeddingAtmosphere";
 const chapters = [
     ["cover", "Welcome"],
     ["opening", "Invitation"],
-    ["our-story", "Our story"],
-    ["the-date", "The date"],
     ["ceremony", "Ceremony"],
     ["reception", "Reception"],
+    ["timeline", "Timeline"],
     ["with-love", "RSVP"],
 ];
 
@@ -163,28 +161,25 @@ export default function Show({ wedding, guest, preview = false }) {
         };
     }, [goTo]);
     const scenes = [
-        <InvitationCover
-            {...{ wedding, guest, preview }}
-            onOpen={() => goTo(1, true)}
-        />,
+        <InvitationCover {...{ wedding, preview }} />,
         <InvitationMessage {...{ wedding, guest }} />,
-        <CoupleStory wedding={wedding} />,
-        <WeddingDate wedding={wedding} />,
-        <div className="events">
-            <EventSection
-                event={wedding.ceremony}
-                number="01"
-                title="The ceremony"
-            />
-        </div>,
-        <div className="events">
-            <EventSection
-                event={wedding.reception}
-                number="02"
-                title="The reception"
-                reverse
-            />
-        </div>,
+        <WeddingCelebration
+            event={wedding.ceremony}
+            title="The wedding celebration"
+            subtitle="The special moments of one unforgettable day"
+            label="The ceremony"
+            image="/images/ceremony-chapel.png"
+            highlight={{ icon: Church, text: wedding.ceremony.mass }}
+        />,
+        <WeddingCelebration
+            event={wedding.reception}
+            title="The reception"
+            subtitle="And so the celebration begins"
+            label="Dinner & dancing"
+            image="/images/reception-garden.png"
+            highlight={{ icon: GlassWater, text: wedding.reception.note }}
+        />,
+        <WeddingTimeline timeline={wedding.timeline} />,
         <InvitationFooter wedding={wedding} />,
     ];
     return (
@@ -221,7 +216,7 @@ export default function Show({ wedding, guest, preview = false }) {
             </div>
             <div className="depth-controls">
                 <p className="depth-hint" aria-live="polite">
-                    {journey.index === 6
+                    {journey.index === chapters.length - 1
                         ? "Our forever begins with you"
                         : "Scroll or swipe to step inside"}
                 </p>
@@ -253,14 +248,16 @@ export default function Show({ wedding, guest, preview = false }) {
                     <button
                         className="depth-arrow"
                         onClick={() => goTo(journey.index + 1, true)}
-                        disabled={moving || journey.index === 6}
+                        disabled={moving || journey.index === chapters.length - 1}
                         aria-label="Next scene"
                     >
                         <ArrowRight size={17} />
                     </button>
                 </div>
                 <p className="depth-caption">
-                    <span>0{journey.index + 1} / 07</span>
+                    <span>
+                        0{journey.index + 1} / 0{chapters.length}
+                    </span>
                     {chapters[journey.index][1]}
                 </p>
             </div>
