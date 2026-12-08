@@ -140,6 +140,54 @@ h2 {
         italic 25px "Cormorant Garamond",
         serif;
 }
+.monogram-mark {
+    position: relative;
+    display: block;
+    width: auto;
+    height: 62px;
+    aspect-ratio: 1448 / 1086;
+    flex-shrink: 0;
+}
+.monogram-mark img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.monogram-mark::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        115deg,
+        transparent 35%,
+        #fff8e0cc 47%,
+        #ffffff 50%,
+        #fff8e0cc 53%,
+        transparent 65%
+    );
+    background-size: 300% 100%;
+    background-repeat: no-repeat;
+    background-position: 150% 0;
+    mix-blend-mode: screen;
+    -webkit-mask: var(--monogram-src) center / 100% 100% no-repeat;
+    mask: var(--monogram-src) center / 100% 100% no-repeat;
+    animation: monogram-shine 7s linear infinite;
+}
+@keyframes monogram-shine {
+    from {
+        background-position: 150% 0;
+    }
+    to {
+        background-position: -50% 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .monogram-mark::after {
+        animation: none;
+        opacity: 0;
+    }
+}
 .sample-label {
     position: absolute;
     right: 35px;
@@ -942,6 +990,10 @@ h2 {
     padding: 25px 0;
     margin: 35px 0;
 }
+.detail-meta .detail-meta-wide {
+    grid-column: 1 / -1;
+    white-space: pre-line;
+}
 .detail-meta dt {
     font-size: 10px;
     color: #756e64;
@@ -1455,15 +1507,15 @@ h2 {
     height: 100dvh;
     overflow: hidden;
     isolation: isolate;
-    background: #14251d;
-    color: #f7f0dc;
+    background: #f8f2e4;
+    color: #1b3326;
     overscroll-behavior: none;
 }
 .depth-backdrop {
     position: absolute;
     inset: -3%;
     background:
-        linear-gradient(#10271ed9, #172b20ba),
+        linear-gradient(#f8f2e4f5, #f4ecdaf2),
         url("/images/garden-1400.jpg") center/cover;
 }
 .depth-vignette {
@@ -1472,8 +1524,8 @@ h2 {
     pointer-events: none;
     background: radial-gradient(
         ellipse at 50% 45%,
-        transparent 15%,
-        #07150bc9 100%
+        transparent 35%,
+        #e6d9bc8c 100%
     );
 }
 .depth-header {
@@ -1486,12 +1538,12 @@ h2 {
     pointer-events: none;
 }
 .depth-header .monogram {
-    color: #dfcda0;
+    color: #2c4a38;
 }
 .depth-header .eyebrow {
     margin: 0;
     font-size: 8px;
-    color: #d4c6a2;
+    color: #52655a;
 }
 .depth-camera {
     position: absolute;
@@ -1513,11 +1565,11 @@ h2 {
 .depth-arch {
     position: absolute;
     inset: -8px 0;
-    border: 1px solid #d1b97988;
+    border: 1px solid #a8894a88;
     border-radius: 48% 48% 3px 3px / 27% 27% 3px 3px;
     box-shadow:
-        0 0 55px #cead5b0d,
-        inset 0 0 65px #d5ae5110;
+        0 0 55px #a8894a0d,
+        inset 0 0 65px #a8894a10;
     pointer-events: none;
     transform: translateZ(55px);
 }
@@ -1526,12 +1578,12 @@ h2 {
     content: "";
     position: absolute;
     inset: 10px;
-    border: 1px solid #d1b97933;
+    border: 1px solid #a8894a33;
     border-radius: inherit;
 }
 .depth-arch:after {
     inset: -32px;
-    border-color: #d1b97922;
+    border-color: #a8894a22;
     transform: translateZ(-140px);
 }
 .depth-arch i {
@@ -1539,9 +1591,9 @@ h2 {
     top: 48%;
     width: 9px;
     height: 9px;
-    background: #d4bd83;
+    background: #a8894a;
     transform: rotate(45deg);
-    box-shadow: 0 0 28px #f5d67e;
+    box-shadow: 0 0 28px #c9b27a;
 }
 .depth-arch i:first-child {
     left: -5px;
@@ -1555,9 +1607,10 @@ h2 {
     overflow: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
-    scrollbar-color: #c4af7866 transparent;
+    scrollbar-color: #a8894a66 transparent;
     border-radius: 46% 46% 0 0 / 24% 24% 0 0;
-    background: radial-gradient(ellipse, #253a2df2 30%, #18291ff2);
+    background: radial-gradient(ellipse, #fffdf8f5 30%, #f7f0e1f2);
+    box-shadow: 0 30px 80px #6b5a3421;
 }
 .depth-reader > * {
     min-height: 100%;
@@ -1593,24 +1646,25 @@ h2 {
     display: none;
 }
 .depth-journey .cover-content {
-    padding: 45px 25px 30px;
+    padding: 110px 25px 30px;
 }
 .depth-journey .cover-content h1 {
     font-size: clamp(65px, 9vh, 110px);
     margin: 20px 0 15px;
-    text-shadow: 0 6px 30px #0004;
+    color: #1b3326;
+    text-shadow: none;
 }
 .depth-journey .ampersand {
-    color: #d4bd83;
+    color: #a8894a;
     margin: 4px 0;
 }
 .depth-journey .cover-content > .eyebrow {
-    color: #d4bd83;
+    color: #a8894a;
 }
 .depth-journey .cover-subtitle,
 .depth-journey .cover-footnote,
 .depth-journey .guest-greeting .eyebrow {
-    color: #d6cbb0;
+    color: #52655a;
 }
 .depth-journey .cover-date {
     font-size: 9px;
@@ -1620,14 +1674,14 @@ h2 {
     font:
         italic 16px "Cormorant Garamond",
         serif;
-    color: #d4bd83;
+    color: #a8894a;
 }
 .wedding-countdown {
     display: flex;
     justify-content: center;
     align-items: flex-start;
     gap: 6px;
-    margin-top: 8px;
+    margin-top: 26px;
 }
 .countdown-separator {
     padding-top: 8px;
@@ -1635,7 +1689,7 @@ h2 {
         24px "Cormorant Garamond",
         serif;
     line-height: 1;
-    color: #d4bd83;
+    color: #a8894a;
 }
 .countdown-unit {
     display: flex;
@@ -1643,15 +1697,15 @@ h2 {
     align-items: center;
     min-width: 58px;
     padding: 9px 6px 7px;
-    border: 1px solid #d4bd8355;
-    background: #0002;
+    border: 1px solid #a8894a40;
+    background: #fffdf8;
 }
 .countdown-value {
     font:
         26px "Cormorant Garamond",
         serif;
     line-height: 1;
-    color: #f3e6c4;
+    color: #1b3326;
     font-variant-numeric: tabular-nums;
 }
 .countdown-label {
@@ -1659,14 +1713,14 @@ h2 {
     font-size: 7px;
     text-transform: uppercase;
     letter-spacing: 0.2em;
-    color: #d6cbb0;
+    color: #52655a;
 }
 .wedding-countdown-done {
     margin-top: 18px;
     font:
         italic 18px "Cormorant Garamond",
         serif;
-    color: #d4bd83;
+    color: #a8894a;
 }
 @media (max-width: 700px) {
     .countdown-intro {
@@ -1713,17 +1767,17 @@ h2 {
     width: 140px;
     left: 8%;
     top: 35%;
-    color: #cbb478;
+    color: #a8894a;
     opacity: 0.6;
 }
 .depth-journey .open-button {
-    background: #dfcda0;
-    border-color: #dfcda0;
-    color: #203527;
+    background: #2c4a38;
+    border-color: #2c4a38;
+    color: #fbf7ee;
     padding: 16px 25px;
 }
 .depth-journey .open-button:hover {
-    background: #f9e8bf;
+    background: #1b3326;
 }
 .depth-journey .cover-footnote {
     margin-top: 14px;
@@ -1742,11 +1796,14 @@ h2 {
     font:
         italic 17px "Cormorant Garamond",
         serif;
-    color: #dfcfaa;
+    color: #52655a;
     margin: 0 0 6px;
 }
+.depth-navigation,
+.depth-caption {
+    display: none !important;
+}
 .depth-navigation {
-    display: flex;
     gap: 10px;
     align-items: center;
 }
@@ -1759,7 +1816,7 @@ h2 {
     display: grid;
     place-items: center;
     border: 0;
-    color: #e1cc9b;
+    color: #a8894a;
     background: transparent;
     border-radius: 50%;
     position: relative;
@@ -1775,28 +1832,28 @@ h2 {
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: #bfa87566;
+    background: #a8894a66;
     transition:
         background 0.25s,
         box-shadow 0.25s;
 }
 .depth-navigation nav button[aria-current] > span:first-child {
-    background: #f6dfaa;
+    background: #a8894a;
     box-shadow:
-        0 0 0 5px #ceb88122,
-        0 0 22px #eed09c88;
+        0 0 0 5px #a8894a22,
+        0 0 22px #c9b27a88;
 }
 .depth-navigation button:hover {
-    background: #cfb78315;
+    background: #a8894a15;
 }
 .depth-nav-label {
     position: absolute;
     bottom: 44px;
     font-size: 10px;
     white-space: nowrap;
-    background: #263b2e;
+    background: #fdfaf3;
     padding: 8px 12px;
-    border: 1px solid #cfb78344;
+    border: 1px solid #a8894a44;
     opacity: 0;
     pointer-events: none;
 }
@@ -1811,7 +1868,7 @@ h2 {
     text-transform: uppercase;
     letter-spacing: 0.22em;
     font-size: 7px;
-    color: #ceb881;
+    color: #a8894a;
     margin: 7px 0 0;
 }
 .depth-caption span {
@@ -1839,7 +1896,7 @@ h2 {
     margin-bottom: 0;
 }
 .depth-journey .family-together {
-    color: #c7b98f;
+    color: #a8894a;
     margin: 10px 0;
 }
 .depth-journey .invitation-message .signature {
@@ -1847,7 +1904,7 @@ h2 {
     margin: 20px 0 0;
 }
 .depth-journey .invitation-title {
-    color: #d4bd83;
+    color: #a8894a;
     margin-bottom: 28px;
 }
 .couple-introduction {
@@ -1863,7 +1920,7 @@ h2 {
     flex: 1 1 0;
 }
 .couple-person .eyebrow {
-    color: #c7b98f;
+    color: #a8894a;
     font-size: 8px;
     margin-bottom: 10px;
 }
@@ -1872,20 +1929,20 @@ h2 {
         clamp(30px, 3.6vw, 46px) "Cormorant Garamond",
         serif;
     line-height: 1.05;
-    color: #f5e4b9;
+    color: #1b3326;
 }
 .couple-person-parents {
     margin-top: 10px;
     font:
         italic 17px "Cormorant Garamond",
         serif;
-    color: #d5cbb7;
+    color: #52655a;
 }
 .couple-introduction .ampersand {
     font:
         italic 34px "Cormorant Garamond",
         serif;
-    color: #d4bd83;
+    color: #a8894a;
 }
 .depth-journey .invitation-message .body-copy {
     margin-bottom: 12px;
@@ -1934,14 +1991,17 @@ h2 {
     margin: 22px 0;
 }
 .depth-journey .invited-guest {
-    font-size: 30px;
-    margin-bottom: 10px;
+    font-size: clamp(38px, 4.4vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: #1b3326;
+    margin-bottom: 12px;
 }
 .depth-journey .body-copy {
-    color: #d5cbb7;
+    color: #52655a;
 }
 .depth-journey .formal-couple {
-    color: #f5e4b9;
+    color: #1b3326;
     font-size: clamp(35px, 5vw, 65px);
     margin: 20px 0;
 }
@@ -1972,15 +2032,15 @@ h2 {
     justify-content: center;
 }
 .depth-journey .date-number {
-    color: #e1cc98;
+    color: #a8894a;
     font-size: clamp(120px, 24vh, 225px);
 }
 .depth-journey .date-note {
-    color: #d6cbb0;
+    color: #52655a;
     margin-top: 24px;
 }
 .depth-journey .date-floral {
-    color: #cbb478;
+    color: #a8894a;
 }
 .depth-journey .events {
     display: flex;
@@ -1995,15 +2055,15 @@ h2 {
     gap: 6vw;
 }
 .depth-journey .event-copy h2 {
-    color: #efdfb9;
+    color: #1b3326;
     font-size: clamp(40px, 5vw, 72px);
 }
 .depth-journey .event-illustration {
-    color: #d0b980;
+    color: #a8894a;
 }
 .depth-journey .event-note,
 .depth-journey .event-number {
-    color: #bdaa7b;
+    color: #a8894a;
 }
 .depth-journey .event-copy h3 {
     font-size: 30px;
@@ -2017,7 +2077,7 @@ h2 {
     width: 65px;
     max-height: 95px;
     margin-bottom: 10px;
-    color: #cbb478;
+    color: #a8894a;
 }
 .depth-journey .invitation-footer h2 {
     font-size: clamp(38px, 5vw, 65px);
@@ -2026,11 +2086,11 @@ h2 {
 .depth-journey .wedding-contacts {
     margin-top: 24px;
     padding-top: 20px;
-    border-color: #cbb47844;
+    border-color: #a8894a44;
 }
 .depth-journey .footer-monogram {
     margin: 20px 0 12px;
-    color: #cbb478;
+    color: #a8894a;
     font-size: 25px;
 }
 .wedding-atmosphere {
@@ -2070,7 +2130,7 @@ h2 {
     top: -10%;
     width: var(--size);
     height: calc(var(--size) * 1.6);
-    background: linear-gradient(135deg, #f9e8d6cc, #c7a88080);
+    background: linear-gradient(135deg, #f1e3cbcc, #b5996080);
     border-radius: 90% 10% 85% 15%;
     opacity: 0;
     animation: wedding-petal var(--duration) var(--delay) linear infinite;
@@ -2122,6 +2182,9 @@ h2 {
     .depth-header .eyebrow {
         font-size: 6px;
     }
+    .monogram-mark {
+        height: 50px;
+    }
     .depth-camera {
         inset: 65px 22px 120px;
     }
@@ -2129,7 +2192,7 @@ h2 {
         inset: -13px;
     }
     .depth-journey .cover-content {
-        padding: 35px 16px 20px;
+        padding: 110px 16px 20px;
     }
     .depth-journey .cover-content h1 {
         font-size: clamp(55px, 9dvh, 80px);
@@ -2185,7 +2248,7 @@ h2 {
         margin: 16px 0;
     }
     .depth-journey .invited-guest {
-        font-size: 24px;
+        font-size: 34px;
     }
     .depth-journey .formal-couple {
         font-size: 34px;
@@ -2311,9 +2374,9 @@ h2 {
     aspect-ratio: 4 / 3;
     margin: auto;
     overflow: hidden;
-    border: 1px solid #d0b98077;
+    border: 1px solid #a8894a77;
     border-radius: 48% 48% 4px 4px / 35% 35% 4px 4px;
-    box-shadow: 0 14px 40px #07150b66;
+    box-shadow: 0 14px 40px #6b5a3433;
 }
 .event-photo {
     display: block;
@@ -2348,14 +2411,14 @@ h2 {
         clamp(38px, 5vw, 62px) "Cormorant Garamond",
         serif;
     line-height: 1.05;
-    color: #f5e4b9;
+    color: #1b3326;
 }
 .celebration-subtitle {
     margin-top: 10px;
     font:
         italic 18px "Cormorant Garamond",
         serif;
-    color: #d4bd83;
+    color: #a8894a;
 }
 .celebration-body {
     display: grid;
@@ -2367,7 +2430,7 @@ h2 {
     margin: 38px auto 0;
 }
 .celebration-details .eyebrow {
-    color: #c7b98f;
+    color: #a8894a;
     font-size: 9px;
     margin-bottom: 12px;
 }
@@ -2376,18 +2439,18 @@ h2 {
         34px "Cormorant Garamond",
         serif;
     line-height: 1.1;
-    color: #f5e4b9;
+    color: #1b3326;
 }
 .celebration-address {
     margin-top: 6px;
-    color: #d5cbb7;
+    color: #52655a;
 }
 .celebration-details .small-rule {
     display: block;
     width: 40px;
     height: 1px;
     margin: 18px auto;
-    background: #d4bd8380;
+    background: #a8894a80;
 }
 .celebration-facts {
     display: inline-flex;
@@ -2402,7 +2465,7 @@ h2 {
     font:
         italic 19px "Cormorant Garamond",
         serif;
-    color: #f3e6c4;
+    color: #1b3326;
 }
 .celebration-icon {
     display: inline-flex;
@@ -2411,15 +2474,15 @@ h2 {
     justify-content: center;
     width: 32px;
     height: 32px;
-    border: 1px solid #d4bd8366;
+    border: 1px solid #a8894a66;
     border-radius: 50%;
-    color: #d4bd83;
+    color: #a8894a;
 }
 .celebration-map {
     position: relative;
     display: block;
     overflow: hidden;
-    border: 1px solid #d4bd8366;
+    border: 1px solid #a8894a66;
     aspect-ratio: 3 / 2;
 }
 .celebration-map img {
@@ -2442,14 +2505,14 @@ h2 {
     gap: 8px;
     padding: 10px 16px;
     white-space: nowrap;
-    background: #dfcda0;
-    color: #203527;
+    background: #2c4a38;
+    color: #fbf7ee;
     font-size: 9px;
     text-transform: uppercase;
     letter-spacing: 0.16em;
 }
 .celebration-map:hover .celebration-map-label {
-    background: #f9e8bf;
+    background: #1b3326;
 }
 @media (max-width: 700px) {
     .celebration-title {
@@ -2529,7 +2592,7 @@ h2 {
     bottom: 18px;
     left: calc(100px + 16px + 18px);
     width: 1px;
-    background: linear-gradient(#d4bd8300, #d4bd8399 12%, #d4bd8399 88%, #d4bd8300);
+    background: linear-gradient(#a8894a00, #a8894a99 12%, #a8894a99 88%, #a8894a00);
 }
 .timeline-item {
     display: grid;
@@ -2550,7 +2613,7 @@ h2 {
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 0.18em;
-    color: #d4bd83;
+    color: #a8894a;
     white-space: nowrap;
 }
 .timeline-icon {
@@ -2560,24 +2623,24 @@ h2 {
     justify-content: center;
     width: 36px;
     height: 36px;
-    border: 1px solid #d4bd8380;
+    border: 1px solid #a8894a80;
     border-radius: 50%;
-    background: #1f3326;
-    color: #e6d3a3;
+    background: #fffdf8;
+    color: #2c4a38;
 }
 .timeline-title {
     font:
         21px "Cormorant Garamond",
         serif;
     line-height: 1.15;
-    color: #f5e4b9;
+    color: #1b3326;
 }
 .timeline-note {
     margin-top: 2px;
     font:
         italic 15px "Cormorant Garamond",
         serif;
-    color: #d5cbb7;
+    color: #52655a;
 }
 @media (max-width: 700px) {
     .timeline-list {
@@ -2615,5 +2678,756 @@ h2 {
     }
     .timeline-title {
         font-size: 17px;
+    }
+}
+.depth-journey .reserve-seat {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.reserve-card {
+    width: 100%;
+    max-width: 520px;
+    margin: 30px auto 0;
+    padding: 28px 30px;
+    border: 1px solid #a8894a55;
+    background: #fffdf899;
+    text-align: left;
+}
+.reserve-details {
+    display: flex;
+    flex-direction: column;
+}
+.reserve-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 16px;
+}
+.reserve-field label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: #a8894a;
+}
+.reserve-field label small {
+    margin-left: 6px;
+    text-transform: none;
+    letter-spacing: 0;
+    color: #8b9286;
+}
+.reserve-field input,
+.reserve-field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #a8894a44;
+    background: #ffffffaa;
+    color: #1b3326;
+    font:
+        19px "Cormorant Garamond",
+        serif;
+}
+.reserve-field input[readonly] {
+    background: #ffffff66;
+    cursor: default;
+    outline: none;
+}
+.reserve-field textarea {
+    resize: none;
+    font-size: 17px;
+}
+.reserve-field textarea::placeholder {
+    color: #8b9286;
+    font-style: italic;
+}
+.reserve-field textarea:focus-visible {
+    outline: 1px solid #a8894a;
+    outline-offset: 2px;
+}
+.reserve-note {
+    margin: -2px 0 18px;
+    font:
+        italic 16px "Cormorant Garamond",
+        serif;
+    color: #52655a;
+}
+.reserve-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.reserve-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid #a8894a;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    transition:
+        background 0.3s,
+        color 0.3s;
+}
+.reserve-button.accept {
+    background: #2c4a38;
+    border-color: #2c4a38;
+    color: #fbf7ee;
+}
+.reserve-button.accept:hover:not(:disabled) {
+    background: #1b3326;
+}
+.reserve-button.decline {
+    background: transparent;
+    color: #2c4a38;
+    border-color: #2c4a3866;
+}
+.reserve-button.decline:hover:not(:disabled) {
+    background: #2c4a380d;
+}
+.reserve-button[aria-pressed="true"] {
+    box-shadow: 0 0 0 2px #fffdf899, 0 0 0 3px #1b3326;
+}
+.reserve-button:disabled {
+    cursor: not-allowed;
+}
+.reserve-status {
+    min-height: 18px;
+    margin: 14px 0 0;
+    text-align: center;
+    font:
+        italic 16px "Cormorant Garamond",
+        serif;
+    color: #1b3326;
+}
+@media (max-width: 700px) {
+    .reserve-card {
+        margin-top: 20px;
+        padding: 20px 18px;
+    }
+    .reserve-actions {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-height: 700px) {
+    .reserve-card {
+        margin-top: 14px;
+        padding: 16px 20px;
+    }
+    .reserve-field {
+        margin-bottom: 10px;
+    }
+}
+.thank-you-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+    width: min(420px, calc(100vw - 40px));
+    padding: 0;
+    border: 1px solid #a8894a;
+    background: #fdfaf3;
+    color: #1b3326;
+    text-align: center;
+    box-shadow: 0 25px 70px #3d331f40;
+}
+.thank-you-dialog[open] {
+    animation: thank-you-in 0.5s ease-out;
+}
+.thank-you-dialog::backdrop {
+    background: #1b332659;
+    backdrop-filter: blur(4px);
+}
+.thank-you-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin: 8px;
+    padding: 34px 26px 26px;
+    border: 1px solid #a8894a44;
+}
+.thank-you-content > svg {
+    color: #a8894a;
+}
+.thank-you-content h3 {
+    margin: 0;
+    font:
+        300 30px "Cormorant Garamond",
+        serif;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: #1b3326;
+}
+.thank-you-content p {
+    margin: 0 0 8px;
+    font:
+        italic 19px "Cormorant Garamond",
+        serif;
+    color: #52655a;
+}
+.thank-you-content .reserve-button {
+    min-width: 150px;
+}
+@keyframes thank-you-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .thank-you-dialog[open] {
+        animation: none;
+    }
+}
+.curtain-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    overflow: hidden;
+    color: #f8f2e4;
+    text-align: center;
+}
+.curtain-intro[data-phase="opening"] {
+    pointer-events: none;
+}
+.curtain-panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50.5%;
+    will-change: transform;
+    background:
+        linear-gradient(
+            180deg,
+            #00000066,
+            transparent 22%,
+            transparent 70%,
+            #00000099
+        ),
+        repeating-linear-gradient(
+            90deg,
+            #0b1a12 0,
+            #16301f 16px,
+            #24503a 30px,
+            #1a3826 44px,
+            #0b1a12 62px
+        );
+    box-shadow: 0 0 60px #000000a0;
+}
+.curtain-left {
+    left: 0;
+}
+.curtain-right {
+    right: 0;
+}
+.curtain-panel::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 9px;
+    background: linear-gradient(
+        90deg,
+        #6e5a2c,
+        #a8894a 45%,
+        #b8994f 60%,
+        #6e5a2c
+    );
+    box-shadow: 0 0 14px #00000080;
+}
+.curtain-left::after {
+    right: 0;
+}
+.curtain-right::after {
+    left: 0;
+}
+.curtain-center {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    background: radial-gradient(
+        ellipse 460px 380px at 50% 50%,
+        #0b1a12e6 0%,
+        #0b1a12a6 45%,
+        transparent 100%
+    );
+}
+.curtain-loading,
+.curtain-welcome {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: min(440px, 100%);
+    padding: 34px 30px;
+}
+.curtain-monogram {
+    height: 150px;
+    filter: drop-shadow(0 6px 18px #00000099);
+}
+.curtain-monogram.is-loading {
+    animation: curtain-glow 1.8s ease-in-out infinite;
+}
+.curtain-progress {
+    position: relative;
+    width: 140px;
+    height: 1px;
+    margin-top: 6px;
+    overflow: hidden;
+    background: #d4bd8333;
+}
+.curtain-progress::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, #a8894a, transparent);
+    animation: curtain-progress 1.4s ease-in-out infinite;
+}
+.curtain-loading p {
+    margin: 0;
+    font:
+        italic 17px "Cormorant Garamond",
+        serif;
+    color: #e3d9c3;
+}
+.curtain-welcome .eyebrow {
+    margin: 4px 0 0;
+    color: #d4bd83;
+}
+.curtain-guest {
+    margin: 0;
+    font:
+        clamp(30px, 6vw, 44px) "Cormorant Garamond",
+        serif;
+    line-height: 1.1;
+    color: #f8f2e4;
+    overflow-wrap: anywhere;
+}
+.curtain-couple {
+    margin: 0 0 10px;
+    font:
+        italic 18px "Cormorant Garamond",
+        serif;
+    color: #e3d9c3;
+}
+.curtain-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 28px;
+    border: 1px solid #f8f2e4;
+    background: linear-gradient(135deg, #f1e7d0, #fdfaf3 50%, #f1e7d0);
+    background-size: 200% 100%;
+    color: #1b3326;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    box-shadow: 0 8px 24px #00000080;
+    transition:
+        background-position 0.6s,
+        transform 0.3s;
+    animation: curtain-invite 2.6s ease-in-out infinite;
+}
+.curtain-button:hover {
+    background-position: 100% 0;
+    transform: translateY(-1px);
+}
+.curtain-button:focus-visible {
+    outline: 2px solid #f8f2e4;
+    outline-offset: 5px;
+}
+@keyframes curtain-glow {
+    50% {
+        opacity: 0.65;
+        filter: drop-shadow(0 0 22px #a8894a99);
+    }
+}
+@keyframes curtain-progress {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(250%);
+    }
+}
+@keyframes curtain-invite {
+    50% {
+        box-shadow:
+            0 8px 24px #00000080,
+            0 0 0 6px #f8f2e422;
+    }
+}
+@media (max-width: 700px) {
+    .curtain-monogram {
+        height: 120px;
+    }
+    .curtain-loading,
+    .curtain-welcome {
+        padding: 26px 18px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .curtain-monogram.is-loading,
+    .curtain-progress::after,
+    .curtain-button {
+        animation: none;
+    }
+}
+.music-toggle {
+    position: fixed;
+    right: max(20px, env(safe-area-inset-right));
+    bottom: max(20px, env(safe-area-inset-bottom));
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid #a8894a66;
+    border-radius: 50%;
+    background: #fffdf8e6;
+    color: #2c4a38;
+    box-shadow: 0 8px 24px #6b5a3426;
+    backdrop-filter: blur(6px);
+    transition:
+        background 0.3s,
+        transform 0.3s;
+}
+.music-toggle:hover {
+    background: #fffdf8;
+    transform: translateY(-1px);
+}
+.music-toggle[data-playing="true"]::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: 1px solid #a8894a;
+    border-radius: 50%;
+    animation: music-pulse 2.4s ease-out infinite;
+}
+@keyframes music-pulse {
+    from {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+    to {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+@media (max-width: 700px) {
+    .music-toggle {
+        right: 16px;
+        bottom: 16px;
+        width: 42px;
+        height: 42px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .music-toggle[data-playing="true"]::before {
+        animation: none;
+    }
+}
+/* Cover page: larger, more readable type on phones. */
+@media (max-width: 700px) {
+    .depth-header .eyebrow {
+        font-size: 9px;
+        letter-spacing: 0.18em;
+    }
+    .depth-journey .cover-content > .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.13em;
+    }
+    .depth-journey .cover-date {
+        gap: 10px;
+        font-size: 12px;
+        letter-spacing: 0.16em;
+    }
+    .countdown-intro {
+        margin-top: 54px;
+        font-size: 18px;
+    }
+    .wedding-countdown {
+        gap: 3px;
+    }
+    .countdown-separator {
+        padding-top: 9px;
+        font-size: 22px;
+    }
+    .countdown-unit {
+        min-width: 58px;
+        padding: 10px 4px 8px;
+    }
+    .countdown-value {
+        font-size: 27px;
+    }
+    .countdown-label {
+        margin-top: 6px;
+        font-size: 9px;
+        letter-spacing: 0.14em;
+    }
+    .depth-hint {
+        font-size: 18px;
+    }
+}
+/* Invitation page: editorial layout with the couple photo. */
+.invitation-layout {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+}
+.invitation-layout:has(.couple-photo) {
+    display: grid;
+    grid-template-columns: minmax(230px, 310px) 1fr;
+    align-items: center;
+    gap: clamp(32px, 5vw, 64px);
+}
+.couple-photo {
+    position: relative;
+    margin: 0;
+    padding: 8px;
+    border: 1px solid #a8894a80;
+    border-radius: 999px 999px 8px 8px;
+    background: #fffdf8;
+    box-shadow: 0 24px 50px #6b5a3438;
+}
+.couple-photo::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border: 1px solid #a8894a33;
+    border-radius: 999px 999px 12px 12px;
+    pointer-events: none;
+}
+.couple-photo-frame {
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    border-radius: 999px 999px 4px 4px;
+    background: #2a1c12;
+}
+.couple-photo-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.14);
+    transform-origin: 50% 74%;
+}
+.invitation-content {
+    min-width: 0;
+    text-align: center;
+}
+.invitation-layout:has(.couple-photo) .invitation-title {
+    margin-bottom: 22px;
+}
+.invitation-layout:has(.couple-photo) .couple-introduction {
+    gap: 18px;
+}
+.invitation-layout:has(.couple-photo) .couple-person-name {
+    font-size: clamp(28px, 2.6vw, 36px);
+}
+.invitation-layout:has(.couple-photo) .invitation-message .divider,
+.invitation-layout:has(.couple-photo) .divider {
+    margin: 22px 0 18px;
+}
+.depth-journey .invitation-layout:has(.couple-photo) .invited-guest {
+    font-size: clamp(32px, 3.3vw, 44px);
+}
+.depth-journey .invitation-layout:has(.couple-photo) .signature {
+    margin-top: 12px;
+}
+@media (max-width: 700px) {
+    .depth-journey .invitation-message:has(.couple-photo) {
+        padding-top: 24px;
+        padding-bottom: 12px;
+    }
+    .invitation-layout:has(.couple-photo) {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+    .couple-photo {
+        width: min(100%, 256px);
+        margin: 4px auto 0;
+        padding: 5px;
+        border-radius: 50% 50% 8px 8px / 30% 30% 8px 8px;
+    }
+    .couple-photo::before {
+        inset: -8px;
+        border-radius: 50% 50% 12px 12px / 30% 30% 12px 12px;
+    }
+    .couple-photo-frame {
+        aspect-ratio: 4 / 3;
+        border-radius: 50% 50% 4px 4px / 30% 30% 4px 4px;
+    }
+    .couple-photo-frame img {
+        transform: none;
+        object-position: center 66%;
+    }
+    .invitation-layout:has(.couple-photo) .invitation-title {
+        margin-bottom: 10px;
+    }
+    .couple-introduction {
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+    }
+    .couple-person {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+    .couple-introduction .ampersand {
+        font-size: 26px;
+    }
+    .couple-person .eyebrow {
+        font-size: 9px;
+        margin-bottom: 4px;
+    }
+    .invitation-layout:has(.couple-photo) .couple-person-name {
+        font-size: 23px;
+    }
+    .couple-person-parents {
+        font-size: 14px;
+    }
+    .invitation-layout:has(.couple-photo) .divider {
+        margin: 10px 0;
+    }
+    .invitation-layout:has(.couple-photo) .body-copy {
+        margin-bottom: 6px;
+    }
+    .depth-journey .invitation-layout:has(.couple-photo) .invited-guest {
+        font-size: 32px;
+    }
+}
+/* Final page: closing monogram, signature and RSVP call cards. */
+.depth-journey .footer-monogram-mark {
+    height: 92px;
+    margin: 0 auto 16px;
+}
+.depth-journey .footer-eyebrow,
+.depth-journey .wedding-contacts .eyebrow {
+    color: #a8894a;
+}
+.depth-journey .invitation-footer h2 {
+    margin: 14px 0 18px;
+    color: #1b3326;
+}
+.depth-journey .invitation-footer h2 em {
+    color: #2c4a38;
+}
+.depth-journey .invitation-footer .signature {
+    margin-top: 0;
+    font-size: 26px;
+    color: #a8894a;
+}
+.depth-journey .wedding-contacts {
+    width: 100%;
+    max-width: 520px;
+    margin: 26px auto 0;
+    padding-top: 22px;
+    border-top: 0;
+    background: linear-gradient(90deg, transparent, #a8894a66, transparent)
+        top / 100% 1px no-repeat;
+}
+.depth-journey .wedding-contacts .eyebrow {
+    margin-bottom: 14px;
+    font-size: 10px;
+}
+.depth-journey .contact-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+}
+.depth-journey .contact-links a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 64px;
+    padding: 10px 18px;
+    border: 1px solid #a8894a55;
+    background: #fffdf8;
+    text-align: left;
+    transition:
+        border-color 0.3s,
+        box-shadow 0.3s,
+        transform 0.3s;
+}
+.depth-journey .contact-links a:hover {
+    text-decoration: none;
+    border-color: #a8894a;
+    box-shadow: 0 10px 26px #6b5a3421;
+    transform: translateY(-1px);
+}
+.contact-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #2c4a38;
+    color: #fbf7ee;
+}
+.contact-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.depth-journey .contact-text em {
+    font:
+        italic 22px "Cormorant Garamond",
+        serif;
+    line-height: 1.1;
+    color: #1b3326;
+}
+.contact-text span {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: #52655a;
+}
+@media (max-width: 700px) {
+    .depth-journey .footer-monogram-mark {
+        height: 74px;
+        margin-bottom: 12px;
+    }
+    .depth-journey .footer-eyebrow {
+        font-size: 9px;
+        letter-spacing: 0.16em;
+    }
+    .depth-journey .invitation-footer h2 {
+        font-size: 40px;
+    }
+    .depth-journey .invitation-footer .signature {
+        font-size: 22px;
+    }
+    .depth-journey .wedding-contacts .eyebrow {
+        font-size: 9px;
+    }
+    .depth-journey .contact-links {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        max-width: 260px;
+        margin: 0 auto;
+    }
+    .depth-journey .contact-links a {
+        min-height: 58px;
+        padding: 8px 14px;
+    }
+    .contact-icon {
+        width: 34px;
+        height: 34px;
+    }
+    .depth-journey .contact-text em {
+        font-size: 20px;
+    }
+    .depth-journey .contact-text span {
+        font-size: 12px;
     }
 }

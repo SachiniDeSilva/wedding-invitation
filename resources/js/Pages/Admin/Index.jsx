@@ -119,6 +119,14 @@ export default function Index({ invitees, stats, search }) {
                                     {guest.status}
                                 </span>
                                 <p>{guest.visit_count} visits</p>
+                                <p>
+                                    {guest.seats} seats ·{" "}
+                                    {guest.attending === null
+                                        ? "Awaiting RSVP"
+                                        : guest.attending
+                                          ? "Joining"
+                                          : "Not attending"}
+                                </p>
                                 <small>{date(guest.visited_at)}</small>
                             </div>
                             <div className="row-actions">

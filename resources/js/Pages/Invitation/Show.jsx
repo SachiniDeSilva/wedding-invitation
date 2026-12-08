@@ -2,13 +2,17 @@ import { Head } from "@inertiajs/react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Church, GlassWater } from "lucide-react";
+import Monogram from "../../Components/Invitation/Monogram";
 import InvitationCover from "../../Components/Invitation/InvitationCover";
 import InvitationMessage from "../../Components/Invitation/InvitationMessage";
 import WeddingCelebration from "../../Components/Invitation/WeddingCelebration";
 import WeddingTimeline from "../../Components/Invitation/WeddingTimeline";
+import CurtainIntro from "../../Components/Invitation/CurtainIntro";
+import ReserveSeat from "../../Components/Invitation/ReserveSeat";
 import InvitationFooter from "../../Components/Invitation/InvitationFooter";
 import ScrollScene from "../../Components/Invitation/ScrollScene";
 import WeddingAtmosphere from "../../Components/Invitation/WeddingAtmosphere";
+import BackgroundMusic from "../../Components/Invitation/BackgroundMusic";
 
 const chapters = [
     ["cover", "Welcome"],
@@ -16,12 +20,20 @@ const chapters = [
     ["ceremony", "Ceremony"],
     ["reception", "Reception"],
     ["timeline", "Timeline"],
-    ["with-love", "RSVP"],
+    ["reserve", "Reserve"],
+    ["with-love", "With love"],
 ];
 
-export default function Show({ wedding, guest, preview = false }) {
+export default function Show({
+    wedding,
+    guest,
+    rsvp_url: rsvpUrl = null,
+    preview = false,
+}) {
     const [journey, setJourney] = useState({ index: 0, direction: 1 });
     const [moving, setMoving] = useState(false);
+    const [curtain, setCurtain] = useState("closed");
+    const curtainClosed = useRef(true);
     const current = useRef(0);
     const locked = useRef(false);
     const stage = useRef(null);
@@ -29,7 +41,8 @@ export default function Show({ wedding, guest, preview = false }) {
     const reduced = useReducedMotion();
     const goTo = useCallback((index, focus = false) => {
         const next = Math.max(0, Math.min(chapters.length - 1, index));
-        if (locked.current || next === current.current) return;
+        if (curtainClosed.current || locked.current || next === current.current)
+            return;
         locked.current = true;
         focusScene.current = focus;
         setMoving(true);
@@ -46,6 +59,18 @@ export default function Show({ wedding, guest, preview = false }) {
             });
             focusScene.current = false;
         }
+    }, []);
+    const music = useRef(null);
+    const openCurtain = useCallback(() => {
+        music.current?.start();
+        curtainClosed.current = false;
+        setCurtain("opening");
+    }, []);
+    const curtainFinished = useCallback(() => {
+        setCurtain("open");
+        stage.current
+            ?.querySelector('[data-current="true"]')
+            ?.focus({ preventScroll: true });
     }, []);
     useEffect(() => {
         const root = stage.current;
@@ -180,87 +205,109 @@ export default function Show({ wedding, guest, preview = false }) {
             highlight={{ icon: GlassWater, text: wedding.reception.note }}
         />,
         <WeddingTimeline timeline={wedding.timeline} />,
+        <ReserveSeat guest={guest} rsvpUrl={rsvpUrl} />,
         <InvitationFooter wedding={wedding} />,
     ];
     return (
-        <main
-            ref={stage}
-            className="invitation cinematic-invitation depth-journey"
-            data-moving={moving}
-        >
-            <Head title={`${wedding.bride} & ${wedding.groom}`} />
-            <motion.div
-                className="depth-backdrop"
-                aria-hidden="true"
-                animate={{ scale: reduced ? 1 : 1 + journey.index * 0.09 }}
-                transition={{ duration: 1.4 }}
-            />
-            <div className="depth-vignette" aria-hidden="true" />
-            <WeddingAtmosphere chapter={journey.index} />
-            <header className="depth-header">
-                <span className="monogram">{wedding.initials}</span>
-                <span className="eyebrow">A journey into forever</span>
-            </header>
-            <div className="depth-camera">
-                <AnimatePresence initial={false} custom={journey.direction}>
-                    <ScrollScene
-                        key={journey.index}
-                        id={chapters[journey.index][0]}
-                        label={chapters[journey.index][1]}
-                        direction={journey.direction}
-                        onArrived={arrived}
-                    >
-                        {scenes[journey.index]}
-                    </ScrollScene>
-                </AnimatePresence>
-            </div>
-            <div className="depth-controls">
-                <p className="depth-hint" aria-live="polite">
-                    {journey.index === chapters.length - 1
-                        ? "Our forever begins with you"
-                        : "Scroll or swipe to step inside"}
-                </p>
-                <div className="depth-navigation">
-                    <button
-                        className="depth-arrow"
-                        onClick={() => goTo(journey.index - 1, true)}
-                        disabled={moving || journey.index === 0}
-                        aria-label="Previous scene"
-                    >
-                        <ArrowLeft size={17} />
-                    </button>
-                    <nav aria-label="Invitation chapters">
-                        {chapters.map(([id, label], index) => (
-                            <button
-                                key={id}
-                                aria-label={label}
-                                aria-current={
-                                    journey.index === index ? "step" : undefined
-                                }
-                                disabled={moving}
-                                onClick={() => goTo(index, true)}
-                            >
-                                <span />
-                                <span className="depth-nav-label">{label}</span>
-                            </button>
-                        ))}
-                    </nav>
-                    <button
-                        className="depth-arrow"
-                        onClick={() => goTo(journey.index + 1, true)}
-                        disabled={moving || journey.index === chapters.length - 1}
-                        aria-label="Next scene"
-                    >
-                        <ArrowRight size={17} />
-                    </button>
+        <>
+            <main
+                ref={stage}
+                className="invitation cinematic-invitation depth-journey"
+                data-moving={moving}
+                inert={curtain === "closed"}
+            >
+                <Head title={`${wedding.bride} & ${wedding.groom}`} />
+                <motion.div
+                    className="depth-backdrop"
+                    aria-hidden="true"
+                    animate={{ scale: reduced ? 1 : 1 + journey.index * 0.09 }}
+                    transition={{ duration: 1.4 }}
+                />
+                <div className="depth-vignette" aria-hidden="true" />
+                <WeddingAtmosphere chapter={journey.index} />
+                <header className="depth-header">
+                    <Monogram label={wedding.initials} />
+                    <span className="eyebrow">A journey into forever</span>
+                </header>
+                <div className="depth-camera">
+                    <AnimatePresence initial={false} custom={journey.direction}>
+                        <ScrollScene
+                            key={journey.index}
+                            id={chapters[journey.index][0]}
+                            label={chapters[journey.index][1]}
+                            direction={journey.direction}
+                            onArrived={arrived}
+                        >
+                            {scenes[journey.index]}
+                        </ScrollScene>
+                    </AnimatePresence>
                 </div>
-                <p className="depth-caption">
-                    <span>
-                        0{journey.index + 1} / 0{chapters.length}
-                    </span>
-                    {chapters[journey.index][1]}
-                </p>
-            </div>
-        </main>
+                <div className="depth-controls">
+                    <p className="depth-hint" aria-live="polite">
+                        {journey.index === chapters.length - 1
+                            ? "Our forever begins with you"
+                            : "Scroll or swipe to step inside"}
+                    </p>
+                    <div className="depth-navigation">
+                        <button
+                            className="depth-arrow"
+                            onClick={() => goTo(journey.index - 1, true)}
+                            disabled={moving || journey.index === 0}
+                            aria-label="Previous scene"
+                        >
+                            <ArrowLeft size={17} />
+                        </button>
+                        <nav aria-label="Invitation chapters">
+                            {chapters.map(([id, label], index) => (
+                                <button
+                                    key={id}
+                                    aria-label={label}
+                                    aria-current={
+                                        journey.index === index
+                                            ? "step"
+                                            : undefined
+                                    }
+                                    disabled={moving}
+                                    onClick={() => goTo(index, true)}
+                                >
+                                    <span />
+                                    <span className="depth-nav-label">
+                                        {label}
+                                    </span>
+                                </button>
+                            ))}
+                        </nav>
+                        <button
+                            className="depth-arrow"
+                            onClick={() => goTo(journey.index + 1, true)}
+                            disabled={
+                                moving || journey.index === chapters.length - 1
+                            }
+                            aria-label="Next scene"
+                        >
+                            <ArrowRight size={17} />
+                        </button>
+                    </div>
+                    <p className="depth-caption">
+                        <span>
+                            0{journey.index + 1} / 0{chapters.length}
+                        </span>
+                        {chapters[journey.index][1]}
+                    </p>
+                </div>
+            </main>
+            <BackgroundMusic
+                ref={music}
+                src={wedding.music}
+                visible={curtain !== "closed"}
+            />
+            {curtain !== "open" && (
+                <CurtainIntro
+                    wedding={wedding}
+                    onOpen={openCurtain}
+                    onFinished={curtainFinished}
+                />
+            )}
+        </>
     );
 }

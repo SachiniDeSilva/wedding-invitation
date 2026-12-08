@@ -3,11 +3,13 @@
 use App\Http\Controllers\Admin\InviteeController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\InvitationController;
+use App\Http\Controllers\RsvpController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::get('/', fn () => Inertia::render('Invitation/Show', ['guest' => ['name' => 'Our dearest friends & family'], 'wedding' => config('wedding'), 'preview' => true]))->name('home');
+Route::get('/', fn () => Inertia::render('Invitation/Show', ['guest' => ['name' => 'Our dearest friends & family', 'seats' => 2], 'wedding' => config('wedding'), 'preview' => true]))->name('home');
 Route::get('/invite/{token}', InvitationController::class)->middleware('throttle:120,1')->name('invitation.show');
+Route::post('/invite/{token}/rsvp', RsvpController::class)->middleware('throttle:10,1')->name('invitation.rsvp');
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'create'])->name('login');
     Route::post('/login', [AuthController::class, 'store'])->middleware('throttle:20,1');

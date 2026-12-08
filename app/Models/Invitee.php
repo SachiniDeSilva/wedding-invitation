@@ -6,11 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Invitee extends Model
 {
-    protected $fillable = ['name', 'email', 'phone'];
+    protected $fillable = ['name', 'email', 'phone', 'seats'];
 
     protected function casts(): array
     {
-        return ['is_active' => 'boolean', 'visited_at' => 'datetime', 'visit_count' => 'integer'];
+        return ['is_active' => 'boolean', 'visited_at' => 'datetime', 'visit_count' => 'integer', 'seats' => 'integer', 'attending' => 'boolean', 'responded_at' => 'datetime'];
     }
 
     public function getRouteKeyName(): string

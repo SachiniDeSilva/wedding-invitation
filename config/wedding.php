@@ -2,13 +2,15 @@
 
 return [
     'bride' => 'Dishala', 'groom' => 'Sasindu', 'initials' => 'D | S',
-    'bride_full_name' => 'Dishala de Silva', 'groom_full_name' => 'Sasindu Fernando',
-    'bride_parents' => ['Mr. Nandasiri de Silva', 'Mrs. Chamathie Herath'],
+    'bride_full_name' => 'Dishala De Silva', 'groom_full_name' => 'Sasindu Fernando',
+    'bride_parents' => ['Mr. Nandasiri De Silva', 'Mrs. Chamathie Herath'],
     'groom_parents' => ['Mr. Ranjan Fernando', 'Mrs. Samanthi Marasinghe'],
-    'bride_parents_title' => 'Mr. & Mrs. de Silva', 'groom_parents_title' => 'Mr. & Mrs. Fernando',
+    'couple_photo' => '/images/couple.jpg',
+    'bride_parents_title' => 'Mr. & Mrs. De Silva', 'groom_parents_title' => 'Mr. & Mrs. Fernando',
     'location' => 'Chilaw, Sri Lanka',
     'date' => '2027-01-28', 'starts_at' => '2027-01-28T15:30:00+05:30', 'weekday' => 'Thursday', 'day' => '28', 'month' => 'January', 'year' => '2027',
     'story' => 'As we begin our beautiful journey together.',
+    'music' => '/audio/wedding-music.mp3',
     'ceremony' => [
         'name' => 'Holy Family Church',
         'address' => 'Rajakadaluwa, Sri Lanka',
@@ -19,7 +21,7 @@ return [
     ],
     'reception' => [
         'name' => 'Mikayla Resort',
-        'address' => 'No 23, Maikkulama, Chilaw',
+        'address' => 'Maikkulama, Chilaw',
         'date_label' => 'Thursday, 28th January 2027',
         'time' => 'From 6:30 PM onward',
         'note' => 'Following the wedding ceremony',
@@ -32,6 +34,8 @@ return [
         ['time' => '7:15 PM', 'title' => 'Cake cutting', 'icon' => 'cake'],
         ['time' => '7:30 PM', 'title' => 'Toast & speeches', 'icon' => 'speech'],
         ['time' => '8:00 PM', 'title' => 'Bar opens', 'icon' => 'bar'],
+        ['time' => '8:30 PM', 'title' => 'Dinner', 'icon' => 'dinner'],
+        ['time' => '11:30 PM', 'title' => 'Grand exit', 'icon' => 'exit'],
     ],
     'rsvp' => ['date' => '2027-01-07', 'label' => '7th January 2027'],
     'contacts' => [
