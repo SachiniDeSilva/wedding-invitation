@@ -63,7 +63,7 @@ export default function BackgroundMusic({ ref, src, visible }) {
                 ref={audio}
                 src={src}
                 loop
-                preload="auto"
+                preload="metadata"
                 onError={() => setUnavailable(true)}
             />
             {visible && !unavailable && (

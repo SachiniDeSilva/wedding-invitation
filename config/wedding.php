@@ -21,7 +21,7 @@ return [
     ],
     'reception' => [
         'name' => 'Mikayla Resort',
-        'address' => 'No 23, Maikkulama, Chilaw',
+        'address' => 'Maikkulama, Chilaw',
         'date_label' => 'Thursday, 28th January 2027',
         'time' => 'From 6:30 PM onward',
         'note' => 'Following the wedding ceremony',
