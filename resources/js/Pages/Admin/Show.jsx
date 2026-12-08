@@ -2,6 +2,7 @@ import { Link, router, usePage } from "@inertiajs/react";
 import { ArrowLeft, ArrowUpRight, RefreshCw } from "lucide-react";
 import AdminLayout from "../../Components/AdminLayout";
 import CopyLink from "../../Components/CopyLink";
+import WhatsAppIcon from "../../Components/WhatsAppIcon";
 export default function Show({ invitee }) {
     const { links } = usePage().props;
     return (
@@ -32,6 +33,15 @@ export default function Show({ invitee }) {
                 <div className="detail-actions">
                     <CopyLink url={invitee.url} />
                     <a
+                        className="button whatsapp"
+                        href={invitee.whatsapp_url}
+                        target="_blank"
+                        rel="noreferrer"
+                    >
+                        <WhatsAppIcon size={16} />
+                        Send on WhatsApp
+                    </a>
+                    <a
                         className="button"
                         href={invitee.url}
                         target="_blank"
@@ -53,6 +63,10 @@ export default function Show({ invitee }) {
                     <div>
                         <dt>Seats reserved</dt>
                         <dd>{invitee.seats}</dd>
+                    </div>
+                    <div>
+                        <dt>Table</dt>
+                        <dd>{invitee.table_number ?? "Not assigned"}</dd>
                     </div>
                     <div>
                         <dt>RSVP</dt>

@@ -13,7 +13,7 @@ class HandleInertiaRequests extends Middleware
     {
         return [...parent::share($request),
             'flash' => ['success' => fn () => $request->session()->get('success')],
-            'links' => ['index' => route('admin.invitees.index'), 'create' => route('admin.invitees.create'), 'store' => route('admin.invitees.store'), 'login' => route('login'), 'logout' => route('logout'), 'home' => route('home')],
+            'links' => ['index' => route('admin.invitees.index'), 'tables' => route('admin.tables.index'), 'message' => route('admin.message.edit'), 'create' => route('admin.invitees.create'), 'store' => route('admin.invitees.store'), 'login' => route('login'), 'logout' => route('logout'), 'home' => route('home')],
         ];
     }
 }

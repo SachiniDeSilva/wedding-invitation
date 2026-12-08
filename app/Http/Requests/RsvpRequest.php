@@ -12,6 +12,14 @@ class RsvpRequest extends FormRequest
     }
 
     /**
+     * Send validation errors back to the guest's own invitation; responses send no Referer, so "back" is unreliable.
+     */
+    protected function getRedirectUrl(): string
+    {
+        return route('invitation.show', (string) $this->route('token'));
+    }
+
+    /**
      * @return array<string, array<int, string>>
      */
     public function rules(): array

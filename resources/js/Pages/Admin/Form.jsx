@@ -1,14 +1,31 @@
 import { Link, useForm, usePage } from "@inertiajs/react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import AdminLayout from "../../Components/AdminLayout";
-export default function Form({ invitee }) {
+export default function Form({
+    invitee,
+    tables = {},
+    table_capacity: tableCapacity = 10,
+    country_code: countryCode = "94",
+}) {
     const { links } = usePage().props;
+    const phonePrefix = `+${countryCode}`;
+    const localPhone = (phone) =>
+        phone?.startsWith(phonePrefix)
+            ? phone.slice(phonePrefix.length)
+            : (phone ?? "");
     const form = useForm({
         name: invitee?.name ?? "",
         email: invitee?.email ?? "",
-        phone: invitee?.phone ?? "",
+        phone: localPhone(invitee?.phone),
         seats: invitee?.seats ?? 1,
+        table_number: invitee?.table_number ?? "",
     });
+    const selectedTable = Number(form.data.table_number);
+    const seatsTakenAtSelectedTable =
+        selectedTable > 0
+            ? (tables[selectedTable] ?? 0) -
+              (invitee?.table_number === selectedTable ? invitee.seats : 0)
+            : 0;
     function submit(e) {
         e.preventDefault();
         invitee ? form.put(invitee.update_url) : form.post(links.store);
@@ -51,8 +68,9 @@ export default function Form({ invitee }) {
                             "Mr. & Mrs. Fernando",
                         ],
                         ["email", "Email", "email", "Optional"],
-                        ["phone", "Phone", "tel", "Optional"],
+                        ["phone", "WhatsApp number", "tel", "77 123 4567"],
                         ["seats", "Number of seats", "number", "1"],
+                        ["table_number", "Table number", "number", "Optional"],
                     ].map(([key, label, type, placeholder]) => (
                         <div className="field" key={key}>
                             <label htmlFor={key}>
@@ -63,31 +81,67 @@ export default function Form({ invitee }) {
                                     <small>optional</small>
                                 )}
                             </label>
-                            <input
-                                id={key}
-                                type={type}
-                                value={form.data[key]}
-                                onChange={(e) =>
-                                    form.setData(key, e.target.value)
+                            {key === "phone" && (
+                                <p className="field-hint phone-hint">
+                                    Invitations sent on WhatsApp go to this
+                                    number.
+                                </p>
+                            )}
+                            <div
+                                className={
+                                    key === "phone" ? "phone-input" : undefined
                                 }
-                                placeholder={placeholder}
-                                required={["name", "seats"].includes(key)}
-                                min={key === "seats" ? 1 : undefined}
-                                max={key === "seats" ? 20 : undefined}
-                                maxLength={
-                                    key === "seats"
-                                        ? undefined
-                                        : key === "phone"
-                                          ? 40
-                                          : 255
-                                }
-                                aria-invalid={!!form.errors[key]}
-                                aria-describedby={
-                                    form.errors[key]
-                                        ? `${key}-error`
-                                        : undefined
-                                }
-                            />
+                            >
+                                {key === "phone" && (
+                                    <span
+                                        className="phone-prefix"
+                                        aria-hidden="true"
+                                    >
+                                        {phonePrefix}
+                                    </span>
+                                )}
+                                <input
+                                    id={key}
+                                    type={type}
+                                    value={form.data[key]}
+                                    onChange={(e) =>
+                                        form.setData(key, e.target.value)
+                                    }
+                                    placeholder={placeholder}
+                                    required={["name", "seats"].includes(key)}
+                                    min={type === "number" ? 1 : undefined}
+                                    max={
+                                        key === "seats"
+                                            ? 20
+                                            : key === "table_number"
+                                              ? 999
+                                              : undefined
+                                    }
+                                    list={
+                                        key === "table_number"
+                                            ? "table-numbers"
+                                            : undefined
+                                    }
+                                    maxLength={
+                                        type === "number"
+                                            ? undefined
+                                            : key === "phone"
+                                              ? 40
+                                              : 255
+                                    }
+                                    aria-invalid={!!form.errors[key]}
+                                    aria-describedby={
+                                        form.errors[key]
+                                            ? `${key}-error`
+                                            : undefined
+                                    }
+                                    aria-label={
+                                        key === "phone"
+                                            ? `WhatsApp number (${phonePrefix})`
+                                            : undefined
+                                    }
+                                />
+                            </div>
                             {form.errors[key] && (
                                 <p id={`${key}-error`} className="error">
                                     {form.errors[key]}
@@ -95,6 +149,21 @@ export default function Form({ invitee }) {
                             )}
                         </div>
                     ))}
+                    <datalist id="table-numbers">
+                        {Object.entries(tables).map(([table, taken]) => (
+                            <option key={table} value={table}>
+                                {`${taken}/${tableCapacity} seats taken`}
+                            </option>
+                        ))}
+                    </datalist>
+                    {selectedTable > 0 && (
+                        <p className="field-hint">
+                            Table {selectedTable}:{" "}
+                            {seatsTakenAtSelectedTable +
+                                Number(form.data.seats || 0)}
+                            /{tableCapacity} seats with this guest.
+                        </p>
+                    )}
                     <p className="field-hint">
                         Use the name exactly as you’d like it to appear on their
                         invitation.

@@ -18,6 +18,6 @@ class RsvpController extends Controller
         $invitee->responded_at = now();
         $invitee->save();
 
-        return back()->with('success', $invitee->attending ? 'Thank you! We can’t wait to celebrate with you.' : 'Thank you for letting us know. You’ll be missed!');
+        return to_route('invitation.show', $invitee->token)->with('success', $invitee->attending ? 'Thank you! We can’t wait to celebrate with you.' : 'Thank you for letting us know. You’ll be missed!');
     }
 }

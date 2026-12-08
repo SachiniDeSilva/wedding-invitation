@@ -3,6 +3,7 @@ import { Plus, Search, ArrowUpRight, Pencil, Eye } from "lucide-react";
 import { useState } from "react";
 import AdminLayout from "../../Components/AdminLayout";
 import CopyLink from "../../Components/CopyLink";
+import WhatsAppIcon from "../../Components/WhatsAppIcon";
 const date = (value) =>
     value
         ? new Date(value).toLocaleDateString(undefined, {
@@ -121,6 +122,9 @@ export default function Index({ invitees, stats, search }) {
                                 <p>{guest.visit_count} visits</p>
                                 <p>
                                     {guest.seats} seats ·{" "}
+                                    {guest.table_number
+                                        ? `Table ${guest.table_number} · `
+                                        : ""}
                                     {guest.attending === null
                                         ? "Awaiting RSVP"
                                         : guest.attending
@@ -131,6 +135,20 @@ export default function Index({ invitees, stats, search }) {
                             </div>
                             <div className="row-actions">
                                 <CopyLink url={guest.url} />
+                                <a
+                                    href={guest.whatsapp_url}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="icon-button whatsapp-button"
+                                    aria-label={`Send invitation to ${guest.name} on WhatsApp`}
+                                    title={
+                                        guest.phone
+                                            ? `WhatsApp ${guest.phone}`
+                                            : "WhatsApp (choose contact)"
+                                    }
+                                >
+                                    <WhatsAppIcon size={18} />
+                                </a>
                                 <Link
                                     href={guest.show_url}
                                     className="icon-button"
@@ -159,7 +177,11 @@ export default function Index({ invitees, stats, search }) {
                                     onClick={() =>
                                         router.patch(
                                             guest.toggle_url,
-                                            {},
+                                            {
+                                                from: "list",
+                                                page: invitees.current_page,
+                                                search,
+                                            },
                                             { preserveScroll: true },
                                         )
                                     }

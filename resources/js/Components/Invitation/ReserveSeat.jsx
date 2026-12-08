@@ -65,10 +65,22 @@ export default function ReserveSeat({ guest, rsvpUrl }) {
                             />
                         </div>
                     </div>
-                    <p className="reserve-note">
-                        Your table number will be shared with you as soon as
-                        possible.
-                    </p>
+                    {guest.table_number ? (
+                        <div className="reserve-field">
+                            <label htmlFor="reserve-table">Table number</label>
+                            <input
+                                id="reserve-table"
+                                value={guest.table_number}
+                                readOnly
+                                tabIndex={-1}
+                            />
+                        </div>
+                    ) : (
+                        <p className="reserve-note">
+                            Your table number will be shared with you as soon as
+                            possible.
+                        </p>
+                    )}
                     <div className="reserve-field">
                         <label htmlFor="reserve-message">
                             {/* Leave us a lovely note <small>optional</small> */}
