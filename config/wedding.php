@@ -5,10 +5,12 @@ return [
     'bride_full_name' => 'Dishala de Silva', 'groom_full_name' => 'Sasindu Fernando',
     'bride_parents' => ['Mr. Nandasiri de Silva', 'Mrs. Chamathie Herath'],
     'groom_parents' => ['Mr. Ranjan Fernando', 'Mrs. Samanthi Marasinghe'],
+    'bride_photo' => '/images/bride.jpg', 'groom_photo' => '/images/groom.jpg',
     'bride_parents_title' => 'Mr. & Mrs. de Silva', 'groom_parents_title' => 'Mr. & Mrs. Fernando',
     'location' => 'Chilaw, Sri Lanka',
     'date' => '2027-01-28', 'starts_at' => '2027-01-28T15:30:00+05:30', 'weekday' => 'Thursday', 'day' => '28', 'month' => 'January', 'year' => '2027',
     'story' => 'As we begin our beautiful journey together.',
+    'music' => '/audio/wedding-music.mp3',
     'ceremony' => [
         'name' => 'Holy Family Church',
         'address' => 'Rajakadaluwa, Sri Lanka',

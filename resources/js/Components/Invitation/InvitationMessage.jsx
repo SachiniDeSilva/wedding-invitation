@@ -1,5 +1,32 @@
+import { useState } from "react";
 import Reveal from "./Reveal";
 import AnimatedDivider from "./AnimatedDivider";
+
+/**
+ * Arched portrait; falls back to the person's initial while no photo exists.
+ */
+function CouplePortrait({ src, name }) {
+    const [missing, setMissing] = useState(!src);
+
+    return (
+        <div className="couple-portrait">
+            {missing ? (
+                <span className="couple-portrait-initial" aria-hidden="true">
+                    {name.charAt(0)}
+                </span>
+            ) : (
+                <img
+                    src={src}
+                    alt={name}
+                    loading="lazy"
+                    decoding="async"
+                    onError={() => setMissing(true)}
+                />
+            )}
+        </div>
+    );
+}
+
 export default function InvitationMessage({ wedding, guest, sectionRef }) {
     return (
         <section
@@ -12,6 +39,10 @@ export default function InvitationMessage({ wedding, guest, sectionRef }) {
                 <p className="eyebrow invitation-title">The invitation</p>
                 <div className="couple-introduction">
                     <div className="couple-person">
+                        <CouplePortrait
+                            src={wedding.bride_photo}
+                            name={wedding.bride}
+                        />
                         <p className="eyebrow">The bride</p>
                         <p className="couple-person-name">
                             {wedding.bride_full_name}
@@ -24,6 +55,10 @@ export default function InvitationMessage({ wedding, guest, sectionRef }) {
                         &
                     </span>
                     <div className="couple-person">
+                        <CouplePortrait
+                            src={wedding.groom_photo}
+                            name={wedding.groom}
+                        />
                         <p className="eyebrow">The groom</p>
                         <p className="couple-person-name">
                             {wedding.groom_full_name}

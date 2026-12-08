@@ -29,7 +29,7 @@ function preloadFirstScene() {
     return Promise.all([...images, document.fonts?.ready]).catch(() => {});
 }
 
-export default function CurtainIntro({ wedding, guest, onOpen, onFinished }) {
+export default function CurtainIntro({ wedding, onOpen, onFinished }) {
     const reduced = useReducedMotion();
     const [phase, setPhase] = useState("loading");
 
@@ -145,11 +145,12 @@ export default function CurtainIntro({ wedding, guest, onOpen, onFinished }) {
                                 label={wedding.initials}
                                 className="curtain-monogram"
                             />
-                            <p className="eyebrow">You are warmly invited</p>
-                            <p className="curtain-guest">{guest.name}</p>
+                            <p className="eyebrow">You&rsquo;re Invited</p>
+                            <p className="curtain-guest">
+                                {wedding.bride} &amp; {wedding.groom}
+                            </p>
                             <p className="curtain-couple">
-                                to the wedding of {wedding.bride} &{" "}
-                                {wedding.groom}
+                                Are beginning a beautiful new chapter
                             </p>
                             <button
                                 type="button"

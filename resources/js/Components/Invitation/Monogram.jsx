@@ -4,13 +4,17 @@ export const MONOGRAM_SRC = encodeURI(
 
 export default function Monogram({ label, className = "" }) {
     return (
-        <img
+        <span
             className={`monogram-mark ${className}`}
-            src={MONOGRAM_SRC}
-            alt={label}
-            width="1448"
-            height="1086"
-            decoding="async"
-        />
+            style={{ "--monogram-src": `url("${MONOGRAM_SRC}")` }}
+        >
+            <img
+                src={MONOGRAM_SRC}
+                alt={label}
+                width="1448"
+                height="1086"
+                decoding="async"
+            />
+        </span>
     );
 }

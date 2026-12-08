@@ -12,6 +12,7 @@ import ReserveSeat from "../../Components/Invitation/ReserveSeat";
 import InvitationFooter from "../../Components/Invitation/InvitationFooter";
 import ScrollScene from "../../Components/Invitation/ScrollScene";
 import WeddingAtmosphere from "../../Components/Invitation/WeddingAtmosphere";
+import BackgroundMusic from "../../Components/Invitation/BackgroundMusic";
 
 const chapters = [
     ["cover", "Welcome"],
@@ -59,7 +60,9 @@ export default function Show({
             focusScene.current = false;
         }
     }, []);
+    const music = useRef(null);
     const openCurtain = useCallback(() => {
+        music.current?.start();
         curtainClosed.current = false;
         setCurtain("opening");
     }, []);
@@ -293,10 +296,14 @@ export default function Show({
                     </p>
                 </div>
             </main>
+            <BackgroundMusic
+                ref={music}
+                src={wedding.music}
+                visible={curtain !== "closed"}
+            />
             {curtain !== "open" && (
                 <CurtainIntro
                     wedding={wedding}
-                    guest={guest}
                     onOpen={openCurtain}
                     onFinished={curtainFinished}
                 />
