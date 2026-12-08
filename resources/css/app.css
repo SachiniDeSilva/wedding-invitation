@@ -3213,43 +3213,105 @@ h2 {
         font-size: 18px;
     }
 }
-/* Bride & groom portraits on the invitation page. */
-.couple-portrait {
-    position: relative;
-    width: 136px;
-    max-width: 100%;
-    aspect-ratio: 4 / 5;
-    margin: 0 auto 14px;
-    padding: 6px;
-    border: 1px solid #a8894a66;
-    border-radius: 999px 999px 6px 6px;
-    background: #fffdf8;
-    box-shadow: 0 14px 34px #6b5a3426;
+/* Invitation page: editorial layout with the couple photo. */
+.invitation-layout {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
 }
-.couple-portrait img,
-.couple-portrait-initial {
+.invitation-layout:has(.couple-photo) {
+    display: grid;
+    grid-template-columns: minmax(230px, 310px) 1fr;
+    align-items: center;
+    gap: clamp(32px, 5vw, 64px);
+}
+.couple-photo {
+    position: relative;
+    margin: 0;
+    padding: 8px;
+    border: 1px solid #a8894a80;
+    border-radius: 999px 999px 8px 8px;
+    background: #fffdf8;
+    box-shadow: 0 24px 50px #6b5a3438;
+}
+.couple-photo::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border: 1px solid #a8894a33;
+    border-radius: 999px 999px 12px 12px;
+    pointer-events: none;
+}
+.couple-photo-frame {
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    border-radius: 999px 999px 4px 4px;
+    background: #2a1c12;
+}
+.couple-photo-frame img {
     display: block;
     width: 100%;
     height: 100%;
-    border-radius: 999px 999px 3px 3px;
-}
-.couple-portrait img {
     object-fit: cover;
-    object-position: center 25%;
+    transform: scale(1.14);
+    transform-origin: 50% 74%;
 }
-.couple-portrait-initial {
-    display: grid;
-    place-items: center;
-    background: linear-gradient(180deg, #f3ead7, #e9dcc0);
-    color: #a8894a;
-    font:
-        italic 64px "Cormorant Garamond",
-        serif;
+.invitation-content {
+    min-width: 0;
+    text-align: center;
+}
+.invitation-layout:has(.couple-photo) .invitation-title {
+    margin-bottom: 22px;
+}
+.invitation-layout:has(.couple-photo) .couple-introduction {
+    gap: 18px;
+}
+.invitation-layout:has(.couple-photo) .couple-person-name {
+    font-size: clamp(28px, 2.6vw, 36px);
+}
+.invitation-layout:has(.couple-photo) .invitation-message .divider,
+.invitation-layout:has(.couple-photo) .divider {
+    margin: 22px 0 18px;
+}
+.depth-journey .invitation-layout:has(.couple-photo) .invited-guest {
+    font-size: clamp(32px, 3.3vw, 44px);
+}
+.depth-journey .invitation-layout:has(.couple-photo) .signature {
+    margin-top: 12px;
 }
 @media (max-width: 700px) {
+    .depth-journey .invitation-message:has(.couple-photo) {
+        padding-top: 24px;
+        padding-bottom: 12px;
+    }
+    .invitation-layout:has(.couple-photo) {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+    .couple-photo {
+        width: min(100%, 256px);
+        margin: 4px auto 0;
+        padding: 5px;
+        border-radius: 50% 50% 8px 8px / 30% 30% 8px 8px;
+    }
+    .couple-photo::before {
+        inset: -8px;
+        border-radius: 50% 50% 12px 12px / 30% 30% 12px 12px;
+    }
+    .couple-photo-frame {
+        aspect-ratio: 4 / 3;
+        border-radius: 50% 50% 4px 4px / 30% 30% 4px 4px;
+    }
+    .couple-photo-frame img {
+        transform: none;
+        object-position: center 66%;
+    }
+    .invitation-layout:has(.couple-photo) .invitation-title {
+        margin-bottom: 10px;
+    }
     .couple-introduction {
         flex-direction: row;
-        align-items: flex-start;
+        align-items: center;
         gap: 8px;
     }
     .couple-person {
@@ -3257,26 +3319,150 @@ h2 {
         min-width: 0;
     }
     .couple-introduction .ampersand {
-        align-self: flex-start;
-        margin-top: 62px;
         font-size: 26px;
-    }
-    .couple-portrait {
-        width: 112px;
-        margin-bottom: 12px;
-        padding: 4px;
-    }
-    .couple-portrait-initial {
-        font-size: 44px;
     }
     .couple-person .eyebrow {
         font-size: 9px;
         margin-bottom: 4px;
     }
-    .couple-person-name {
+    .invitation-layout:has(.couple-photo) .couple-person-name {
         font-size: 23px;
     }
     .couple-person-parents {
         font-size: 14px;
+    }
+    .invitation-layout:has(.couple-photo) .divider {
+        margin: 10px 0;
+    }
+    .invitation-layout:has(.couple-photo) .body-copy {
+        margin-bottom: 6px;
+    }
+    .depth-journey .invitation-layout:has(.couple-photo) .invited-guest {
+        font-size: 32px;
+    }
+}
+/* Final page: closing monogram, signature and RSVP call cards. */
+.depth-journey .footer-monogram-mark {
+    height: 92px;
+    margin: 0 auto 16px;
+}
+.depth-journey .footer-eyebrow,
+.depth-journey .wedding-contacts .eyebrow {
+    color: #a8894a;
+}
+.depth-journey .invitation-footer h2 {
+    margin: 14px 0 18px;
+    color: #1b3326;
+}
+.depth-journey .invitation-footer h2 em {
+    color: #2c4a38;
+}
+.depth-journey .invitation-footer .signature {
+    margin-top: 0;
+    font-size: 26px;
+    color: #a8894a;
+}
+.depth-journey .wedding-contacts {
+    width: 100%;
+    max-width: 520px;
+    margin: 26px auto 0;
+    padding-top: 22px;
+    border-top: 0;
+    background: linear-gradient(90deg, transparent, #a8894a66, transparent)
+        top / 100% 1px no-repeat;
+}
+.depth-journey .wedding-contacts .eyebrow {
+    margin-bottom: 14px;
+    font-size: 10px;
+}
+.depth-journey .contact-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+}
+.depth-journey .contact-links a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 64px;
+    padding: 10px 18px;
+    border: 1px solid #a8894a55;
+    background: #fffdf8;
+    text-align: left;
+    transition:
+        border-color 0.3s,
+        box-shadow 0.3s,
+        transform 0.3s;
+}
+.depth-journey .contact-links a:hover {
+    text-decoration: none;
+    border-color: #a8894a;
+    box-shadow: 0 10px 26px #6b5a3421;
+    transform: translateY(-1px);
+}
+.contact-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #2c4a38;
+    color: #fbf7ee;
+}
+.contact-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.depth-journey .contact-text em {
+    font:
+        italic 22px "Cormorant Garamond",
+        serif;
+    line-height: 1.1;
+    color: #1b3326;
+}
+.contact-text span {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: #52655a;
+}
+@media (max-width: 700px) {
+    .depth-journey .footer-monogram-mark {
+        height: 74px;
+        margin-bottom: 12px;
+    }
+    .depth-journey .footer-eyebrow {
+        font-size: 9px;
+        letter-spacing: 0.16em;
+    }
+    .depth-journey .invitation-footer h2 {
+        font-size: 40px;
+    }
+    .depth-journey .invitation-footer .signature {
+        font-size: 22px;
+    }
+    .depth-journey .wedding-contacts .eyebrow {
+        font-size: 9px;
+    }
+    .depth-journey .contact-links {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        max-width: 260px;
+        margin: 0 auto;
+    }
+    .depth-journey .contact-links a {
+        min-height: 58px;
+        padding: 8px 14px;
+    }
+    .contact-icon {
+        width: 34px;
+        height: 34px;
+    }
+    .depth-journey .contact-text em {
+        font-size: 20px;
+    }
+    .depth-journey .contact-text span {
+        font-size: 12px;
     }
 }

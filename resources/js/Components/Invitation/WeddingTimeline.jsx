@@ -1,4 +1,13 @@
-import { CakeSlice, Car, Church, Martini, Mic, UsersRound } from "lucide-react";
+import {
+    CakeSlice,
+    Car,
+    Church,
+    Martini,
+    Mic,
+    Sparkles,
+    UsersRound,
+    Utensils,
+} from "lucide-react";
 import Reveal from "./Reveal";
 
 const icons = {
@@ -8,6 +17,8 @@ const icons = {
     cake: CakeSlice,
     speech: Mic,
     bar: Martini,
+    dinner: Utensils,
+    exit: Sparkles,
 };
 
 export default function WeddingTimeline({ timeline }) {
