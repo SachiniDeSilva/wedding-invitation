@@ -100,17 +100,6 @@ export default function CurtainIntro({ wedding, onOpen, onFinished }) {
                 className="curtain-panel curtain-right"
                 {...curtain("right")}
             />
-            <motion.div
-                className="curtain-valance"
-                aria-hidden="true"
-                initial={false}
-                animate={{ y: opening && !reduced ? "-110%" : 0 }}
-                transition={{
-                    duration: 1.4,
-                    delay: reduced ? 0 : 0.7,
-                    ease: OPENING_EASE,
-                }}
-            />
 
             <div className="curtain-center">
                 <AnimatePresence mode="wait">

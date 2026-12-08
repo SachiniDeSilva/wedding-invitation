@@ -2943,38 +2943,6 @@ h2 {
 .curtain-right::after {
     left: 0;
 }
-.curtain-valance {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 2;
-    height: 74px;
-    background:
-        linear-gradient(180deg, #00000055, transparent),
-        repeating-linear-gradient(
-            90deg,
-            #12291c 0,
-            #24503a 22px,
-            #12291c 44px
-        );
-    border-bottom: 2px solid #a8894a;
-    box-shadow: 0 10px 30px #00000090;
-}
-.curtain-valance::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 100%;
-    height: 14px;
-    background: radial-gradient(
-            circle at 50% 0,
-            #a8894a 0 4px,
-            transparent 4.5px
-        )
-        0 0 / 26px 14px repeat-x;
-}
 .curtain-center {
     position: absolute;
     inset: 0;
@@ -2982,9 +2950,9 @@ h2 {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 90px 24px 40px;
+    padding: 40px 24px;
     background: radial-gradient(
-        ellipse 460px 380px at 50% 55%,
+        ellipse 460px 380px at 50% 50%,
         #0b1a12e6 0%,
         #0b1a12a6 45%,
         transparent 100%
@@ -3099,9 +3067,6 @@ h2 {
     }
 }
 @media (max-width: 700px) {
-    .curtain-valance {
-        height: 52px;
-    }
     .curtain-monogram {
         height: 120px;
     }
