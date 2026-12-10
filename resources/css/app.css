@@ -166,20 +166,20 @@ h2 {
         #fff8e0cc 53%,
         transparent 65%
     );
-    background-size: 300% 100%;
-    background-repeat: no-repeat;
-    background-position: 150% 0;
+    background-size: 140% 100%;
+    background-repeat: repeat-x;
+    background-position: 350% 0;
     mix-blend-mode: screen;
     -webkit-mask: var(--monogram-src) center / 100% 100% no-repeat;
     mask: var(--monogram-src) center / 100% 100% no-repeat;
-    animation: monogram-shine 7s linear infinite;
+    animation: monogram-shine 2.5s linear infinite;
 }
 @keyframes monogram-shine {
     from {
-        background-position: 150% 0;
+        background-position: 350% 0;
     }
     to {
-        background-position: -50% 0;
+        background-position: 0% 0;
     }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2175,6 +2175,60 @@ h2 {
         inset-inline: max(12vw, calc((100vw - 1150px) / 2));
     }
 }
+@media (min-width: 1000px) and (min-aspect-ratio: 5/4) {
+    .depth-journey .invitation-cover {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+    }
+    .depth-journey .cover-paper {
+        width: 100%;
+        min-height: 0;
+    }
+    .depth-journey .cover-content {
+        padding: clamp(48px, 9vh, 96px) 40px clamp(24px, 4vh, 44px);
+    }
+    .depth-journey .cover-content > .eyebrow {
+        font-size: 12px;
+        letter-spacing: 0.3em;
+    }
+    .depth-journey .cover-content h1 {
+        font-size: clamp(84px, 12.5vh, 150px);
+        margin: 22px 0 20px;
+    }
+    .depth-journey .cover-date {
+        font-size: 13px;
+    }
+    .depth-journey .countdown-intro {
+        margin-top: 24px;
+        font-size: 22px;
+    }
+    .depth-journey .wedding-countdown {
+        gap: 10px;
+        margin-top: 22px;
+    }
+    .depth-journey .countdown-separator {
+        padding-top: 12px;
+        font-size: 30px;
+    }
+    .depth-journey .countdown-unit {
+        min-width: 82px;
+        padding: 13px 10px 10px;
+    }
+    .depth-journey .countdown-value {
+        font-size: 38px;
+    }
+    .depth-journey .countdown-label {
+        margin-top: 7px;
+        font-size: 9px;
+    }
+    .depth-journey .cover-floral {
+        left: 14%;
+        top: 30%;
+        width: 170px;
+    }
+}
 @media (max-width: 700px) {
     .depth-header {
         inset: 16px 20px auto;
@@ -3349,55 +3403,68 @@ h2 {
 }
 .depth-journey .contact-links {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    max-width: 440px;
+    margin: 0 auto;
 }
 .depth-journey .contact-links a {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 14px;
-    min-height: 64px;
-    padding: 10px 18px;
-    border: 1px solid #a8894a55;
-    background: #fffdf8;
-    text-align: left;
-    transition:
-        border-color 0.3s,
-        box-shadow 0.3s,
-        transform 0.3s;
+    gap: 10px;
+    padding: 6px 16px;
+    text-align: center;
+}
+.depth-journey .contact-links a + a {
+    background: linear-gradient(180deg, transparent, #a8894a88, transparent)
+        left / 1px 100% no-repeat;
 }
 .depth-journey .contact-links a:hover {
     text-decoration: none;
-    border-color: #a8894a;
-    box-shadow: 0 10px 26px #6b5a3421;
-    transform: translateY(-1px);
 }
 .contact-icon {
     display: grid;
     flex: none;
     place-items: center;
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #a8894a;
     border-radius: 50%;
+    background: #fffdf8;
+    color: #a8894a;
+    box-shadow: 0 0 0 4px #fffdf8, 0 0 0 5px #a8894a33;
+    transition:
+        background 0.3s,
+        color 0.3s,
+        border-color 0.3s,
+        transform 0.3s;
+}
+.depth-journey .contact-links a:hover .contact-icon,
+.depth-journey .contact-links a:focus-visible .contact-icon {
     background: #2c4a38;
+    border-color: #2c4a38;
     color: #fbf7ee;
+    transform: translateY(-2px);
 }
 .contact-text {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    align-items: center;
+    gap: 4px;
 }
 .depth-journey .contact-text em {
     font:
-        italic 22px "Cormorant Garamond",
+        italic 26px "Cormorant Garamond",
         serif;
     line-height: 1.1;
     color: #1b3326;
 }
 .contact-text span {
-    font-size: 12px;
-    letter-spacing: 0.08em;
+    font-size: 11px;
+    letter-spacing: 0.18em;
     color: #52655a;
+    font-variant-numeric: tabular-nums;
 }
 @media (max-width: 700px) {
     .depth-journey .footer-monogram-mark {
@@ -3418,24 +3485,22 @@ h2 {
         font-size: 9px;
     }
     .depth-journey .contact-links {
-        grid-template-columns: 1fr;
-        gap: 10px;
-        max-width: 260px;
-        margin: 0 auto;
+        max-width: 320px;
     }
     .depth-journey .contact-links a {
-        min-height: 58px;
-        padding: 8px 14px;
+        gap: 8px;
+        padding: 4px 8px;
     }
     .contact-icon {
-        width: 34px;
-        height: 34px;
+        width: 38px;
+        height: 38px;
     }
     .depth-journey .contact-text em {
-        font-size: 20px;
+        font-size: 22px;
     }
     .depth-journey .contact-text span {
-        font-size: 12px;
+        font-size: 10px;
+        letter-spacing: 0.12em;
     }
 }
 

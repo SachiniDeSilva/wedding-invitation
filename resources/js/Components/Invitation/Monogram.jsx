@@ -1,6 +1,4 @@
-export const MONOGRAM_SRC = encodeURI(
-    "/images/Interlocking Gold S and D Monogram.png",
-);
+export const MONOGRAM_SRC = "/images/monogram.png";
 
 export default function Monogram({ label, className = "" }) {
     return (
