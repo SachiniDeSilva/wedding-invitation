@@ -39,12 +39,22 @@ export default function WeddingCelebration({
                 </Reveal>
                 <Reveal delay={0.2}>
                     <a
-                        className="celebration-map"
+                        className={`celebration-map${event.image_orientation === "portrait" ? " is-portrait" : ""}`}
                         href={event.map_url}
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-                        <img src={image} alt="" width="1536" height="1024" />
+                        <img
+                            src={image}
+                            alt=""
+                            width="1536"
+                            height="1024"
+                            style={
+                                event.image_position
+                                    ? { objectPosition: event.image_position }
+                                    : undefined
+                            }
+                        />
                         <span className="celebration-map-label">
                             <MapPin size={15} aria-hidden="true" />
                             View location on map

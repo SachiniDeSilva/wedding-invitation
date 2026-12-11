@@ -46,6 +46,17 @@ export default function InvitationFooter({ wedding }) {
                         ))}
                     </div>
                 </div>
+                <p className="footer-credit">
+                    &copy; {new Date().getFullYear()} Crafted by{" "}
+                    <a
+                        href="https://wa.me/94707000865"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Vertex9 on WhatsApp (opens in a new tab)"
+                    >
+                        Vertex9
+                    </a>
+                </p>
             </Reveal>
         </footer>
     );

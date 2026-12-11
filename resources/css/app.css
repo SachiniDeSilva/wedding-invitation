@@ -1604,7 +1604,8 @@ h2 {
 .depth-reader {
     position: absolute;
     inset: 0;
-    overflow: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
     scrollbar-color: #a8894a66 transparent;
@@ -2497,7 +2498,10 @@ h2 {
 }
 .celebration-address {
     margin-top: 6px;
-    color: #52655a;
+    font:
+        italic 19px "Cormorant Garamond",
+        serif;
+    color: #1b3326;
 }
 .celebration-details .small-rule {
     display: block;
@@ -2536,8 +2540,9 @@ h2 {
     position: relative;
     display: block;
     overflow: hidden;
-    border: 1px solid #a8894a66;
+    border-radius: 16px;
     aspect-ratio: 3 / 2;
+    box-shadow: 0 18px 40px #6b5a3426;
 }
 .celebration-map img {
     width: 100%;
@@ -2545,12 +2550,61 @@ h2 {
     object-fit: cover;
     transition: transform 0.6s ease;
 }
+.celebration-map::before,
+.celebration-map::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+}
+.celebration-map::before {
+    background: linear-gradient(
+        160deg,
+        #f3d68a 0%,
+        #c9a45c 55%,
+        #8a6a2e 100%
+    );
+    mix-blend-mode: soft-light;
+    opacity: 0.85;
+}
+.celebration-map::after {
+    background: linear-gradient(
+        180deg,
+        #e8c77a26 0%,
+        transparent 40%,
+        #a8894a59 100%
+    );
+}
+.celebration-map:hover::before,
+.celebration-map:focus-visible::before {
+    opacity: 0.55;
+}
+@media (min-width: 701px) {
+    .celebration-map.is-portrait {
+        --portrait-height: clamp(250px, calc(100vh - 420px), 430px);
+        height: var(--portrait-height);
+        width: calc(var(--portrait-height) * 0.8);
+        max-width: 100%;
+        aspect-ratio: auto;
+        margin-inline: auto;
+    }
+    .celebration-map.is-portrait img {
+        object-position: center 30% !important;
+    }
+    .celebration-map.is-portrait .celebration-map-label {
+        gap: 6px;
+        padding: 9px 12px;
+        letter-spacing: 0.1em;
+    }
+}
 .celebration-map:hover img,
 .celebration-map:focus-visible img {
     transform: scale(1.05);
 }
 .celebration-map-label {
     position: absolute;
+    z-index: 1;
     left: 50%;
     bottom: 14px;
     transform: translateX(-50%);
@@ -2559,14 +2613,16 @@ h2 {
     gap: 8px;
     padding: 10px 16px;
     white-space: nowrap;
-    background: #2c4a38;
+    background: #1f5c36;
     color: #fbf7ee;
+    box-shadow: 0 6px 18px #0f2a1a40;
     font-size: 9px;
     text-transform: uppercase;
     letter-spacing: 0.16em;
 }
-.celebration-map:hover .celebration-map-label {
-    background: #1b3326;
+.celebration-map:hover .celebration-map-label,
+.celebration-map:focus-visible .celebration-map-label {
+    background: #174a2b;
 }
 @media (max-width: 700px) {
     .celebration-title {
@@ -2589,7 +2645,8 @@ h2 {
     .celebration-facts {
         gap: 7px;
     }
-    .celebration-facts li {
+    .celebration-facts li,
+    .celebration-address {
         gap: 10px;
         font-size: 16px;
     }
@@ -3465,6 +3522,101 @@ h2 {
     letter-spacing: 0.18em;
     color: #52655a;
     font-variant-numeric: tabular-nums;
+}
+.depth-journey .footer-credit {
+    margin: 26px 0 0;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #52655a99;
+}
+.depth-journey .footer-credit a {
+    color: #a8894a;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid #a8894a55;
+    padding-bottom: 1px;
+    transition:
+        color 0.3s,
+        border-color 0.3s;
+}
+.depth-journey .footer-credit a:hover,
+.depth-journey .footer-credit a:focus-visible {
+    color: #2c4a38;
+    border-color: #2c4a38;
+}
+@media (min-width: 701px) and (max-height: 820px) {
+    .depth-journey .invitation-footer {
+        padding-top: 36px;
+        padding-bottom: 16px;
+    }
+    .depth-journey .footer-monogram-mark {
+        height: 66px;
+        margin-bottom: 10px;
+    }
+    .depth-journey .invitation-footer h2 {
+        margin: 10px 0 12px;
+    }
+    .depth-journey .wedding-contacts {
+        margin-top: 18px;
+        padding-top: 16px;
+    }
+    .depth-journey .footer-credit {
+        margin-top: 18px;
+    }
+}
+@media (max-width: 700px) and (max-height: 700px) {
+    .depth-journey .footer-monogram-mark {
+        height: 56px;
+        margin-bottom: 6px;
+    }
+    .depth-journey .invitation-footer h2 {
+        margin: 8px 0 10px;
+    }
+    .depth-journey .wedding-contacts {
+        margin-top: 14px;
+        padding-top: 14px;
+    }
+    .depth-journey .footer-credit {
+        margin-top: 14px;
+    }
+}
+@media (min-width: 701px) and (max-height: 760px) {
+    .depth-journey .invitation-footer {
+        padding-top: 20px;
+        padding-bottom: 10px;
+    }
+    .depth-journey .footer-monogram-mark {
+        height: 52px;
+        margin-bottom: 6px;
+    }
+    .depth-journey .invitation-footer h2 {
+        font-size: clamp(34px, 7.4vh, 52px);
+        margin: 8px 0 8px;
+    }
+    .depth-journey .invitation-footer .signature {
+        font-size: 21px;
+    }
+    .depth-journey .wedding-contacts {
+        margin-top: 12px;
+        padding-top: 12px;
+    }
+    .depth-journey .wedding-contacts .eyebrow {
+        margin-bottom: 10px;
+    }
+    .depth-journey .contact-links a {
+        gap: 6px;
+    }
+    .contact-icon {
+        width: 36px;
+        height: 36px;
+    }
+    .depth-journey .contact-text em {
+        font-size: 22px;
+    }
+    .depth-journey .footer-credit {
+        margin-top: 12px;
+    }
 }
 @media (max-width: 700px) {
     .depth-journey .footer-monogram-mark {

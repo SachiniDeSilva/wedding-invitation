@@ -193,7 +193,7 @@ export default function Show({
             title="The wedding celebration"
             subtitle="The special moments of one unforgettable day"
             label="The ceremony"
-            image="/images/ceremony-chapel.png"
+            image={wedding.ceremony.image}
             highlight={{ icon: Church, text: wedding.ceremony.mass }}
         />,
         <WeddingCelebration
@@ -201,7 +201,7 @@ export default function Show({
             title="The reception"
             subtitle="And so the celebration begins"
             label="Dinner & dancing"
-            image="/images/reception-garden.png"
+            image={wedding.reception.image}
             highlight={{ icon: GlassWater, text: wedding.reception.note }}
         />,
         <WeddingTimeline timeline={wedding.timeline} />,
